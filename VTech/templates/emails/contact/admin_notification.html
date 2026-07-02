@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        .header { background: #2563eb; padding: 30px; text-align: center; }
+        .header h1 { color: #fff; margin: 0; font-size: 22px; }
+        .body { padding: 30px; }
+        .body p { color: #374151; line-height: 1.6; }
+        .field { margin-bottom: 16px; }
+        .field-label { font-size: 12px; text-transform: uppercase; color: #9ca3af; font-weight: 600; letter-spacing: 0.5px; }
+        .field-value { font-size: 15px; color: #111827; margin-top: 2px; }
+        .footer { padding: 20px 30px; background: #f9fafb; text-align: center; font-size: 12px; color: #9ca3af; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .badge-primary { background: #dbeafe; color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Contact Inquiry</h1>
+        </div>
+        <div class="body">
+            <p><strong>{{ inquiry.name }}</strong> has submitted a new inquiry via the website.</p>
+
+            <div class="field">
+                <div class="field-label">Subject</div>
+                <div class="field-value"><span class="badge badge-primary">{{ inquiry.get_subject_display }}</span></div>
+            </div>
+            <div class="field">
+                <div class="field-label">Name</div>
+                <div class="field-value">{{ inquiry.name }}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Email</div>
+                <div class="field-value"><a href="mailto:{{ inquiry.email }}">{{ inquiry.email }}</a></div>
+            </div>
+            {% if inquiry.phone %}
+            <div class="field">
+                <div class="field-label">Phone</div>
+                <div class="field-value">{{ inquiry.phone }}</div>
+            </div>
+            {% endif %}
+            {% if inquiry.company %}
+            <div class="field">
+                <div class="field-label">Company</div>
+                <div class="field-value">{{ inquiry.company }}</div>
+            </div>
+            {% endif %}
+            <div class="field">
+                <div class="field-label">Message</div>
+                <div class="field-value">{{ inquiry.message|linebreaksbr }}</div>
+            </div>
+            {% if inquiry.ip_address %}
+            <div class="field">
+                <div class="field-label">IP Address</div>
+                <div class="field-value">{{ inquiry.ip_address }}</div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="footer">
+            <p>This email was sent from the VTech contact form.</p>
+        </div>
+    </div>
+</body>
+</html>

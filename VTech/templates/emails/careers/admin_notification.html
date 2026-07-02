@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        .header { background: #2563eb; padding: 30px; text-align: center; }
+        .header h1 { color: #fff; margin: 0; font-size: 22px; }
+        .body { padding: 30px; }
+        .body p { color: #374151; line-height: 1.6; }
+        .field { margin-bottom: 16px; }
+        .field-label { font-size: 12px; text-transform: uppercase; color: #9ca3af; font-weight: 600; letter-spacing: 0.5px; }
+        .field-value { font-size: 15px; color: #111827; margin-top: 2px; }
+        .footer { padding: 20px 30px; background: #f9fafb; text-align: center; font-size: 12px; color: #9ca3af; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .badge-primary { background: #dbeafe; color: #2563eb; }
+        .button { display: inline-block; padding: 12px 24px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Job Application</h1>
+        </div>
+        <div class="body">
+            <p><strong>{{ application.full_name }}</strong> has applied for <strong>{{ job.title }}</strong>.</p>
+
+            <div class="field">
+                <div class="field-label">Position</div>
+                <div class="field-value"><span class="badge badge-primary">{{ job.title }}</span></div>
+            </div>
+            <div class="field">
+                <div class="field-label">Full Name</div>
+                <div class="field-value">{{ application.full_name }}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Email</div>
+                <div class="field-value"><a href="mailto:{{ application.email }}">{{ application.email }}</a></div>
+            </div>
+            {% if application.phone %}
+            <div class="field">
+                <div class="field-label">Phone</div>
+                <div class="field-value">{{ application.phone }}</div>
+            </div>
+            {% endif %}
+            {% if application.resume %}
+            <div class="field">
+                <div class="field-label">Resume</div>
+                <div class="field-value"><a href="{{ site_url }}{{ application.resume.url }}">Download Resume</a></div>
+            </div>
+            {% endif %}
+            {% if application.cover_letter %}
+            <div class="field">
+                <div class="field-label">Cover Letter</div>
+                <div class="field-value">{{ application.cover_letter|linebreaksbr }}</div>
+            </div>
+            {% endif %}
+            {% if application.portfolio_url %}
+            <div class="field">
+                <div class="field-label">Portfolio</div>
+                <div class="field-value"><a href="{{ application.portfolio_url }}">{{ application.portfolio_url }}</a></div>
+            </div>
+            {% endif %}
+            {% if application.linkedin_url %}
+            <div class="field">
+                <div class="field-label">LinkedIn</div>
+                <div class="field-value"><a href="{{ application.linkedin_url }}">{{ application.linkedin_url }}</a></div>
+            </div>
+            {% endif %}
+
+            <p style="margin-top: 30px;">
+                <a href="{{ site_url }}/admin/careers/jobapplication/{{ application.id }}/change/" class="button">Review Application in Admin</a>
+            </p>
+        </div>
+        <div class="footer">
+            <p>This email was sent from the VTech careers portal.</p>
+        </div>
+    </div>
+</body>
+</html>

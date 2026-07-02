@@ -1,0 +1,50 @@
+name: vtech
+region: nyc
+services:
+  - name: django
+    image:
+      registry_type: GHCR
+      registry: ghcr.io
+      repository: villagetech/vtech
+      tag: latest
+    instance_size_slug: professional-xs
+    instance_count: 2
+    http_port: 8000
+    health_check:
+      http_path: /health/
+      initial_delay_seconds: 30
+      period_seconds: 10
+      timeout_seconds: 5
+      success_threshold: 3
+    envs:
+      - key: DJANGO_ENV
+        value: production
+      - key: DJANGO_SETTINGS_MODULE
+        value: VTech.settings.prod
+      - key: DB_HOST
+        value: ${db.HOSTNAME}
+      - key: DB_PORT
+        value: ${db.PORT}
+      - key: DB_NAME
+        value: ${db.DATABASE}
+      - key: DB_USER
+        value: ${db.USERNAME}
+      - key: DB_PASSWORD
+        value: ${db.PASSWORD}
+      - key: REDIS_URL
+        value: ${redis.REDIS_URL}
+    routes:
+      - path: /
+
+databases:
+  - name: db
+    engine: PG
+    version: "16"
+    production: true
+    db_name: vtech
+    db_user: vtech
+
+  - name: redis
+    engine: REDIS
+    version: "7"
+    production: true

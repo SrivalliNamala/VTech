@@ -1,0 +1,59 @@
+Fixed. The issue was that COMPRESS_OFFLINE = True was set in base.py (inherited by dev settings), but no offline manifest existed. I added COMPRESS_OFFLINE = False to VTech/VTech/settings/dev.py:27 so development uses live compression instead.
+For production, you'll need to run python manage.py compress during deployment to generate the manifest. The Dockerfile and deployment scripts should be updated to include that step.
+
+
+
+ERROR 2:
+
+ImproperlyConfigured at /
+When using Django Compressor together with staticfiles, please add 'compressor.finders.CompressorFinder' to the STATICFILES_FINDERS setting.
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/
+Django Version:	6.0.6
+Exception Type:	ImproperlyConfigured
+Exception Value:	
+When using Django Compressor together with staticfiles, please add 'compressor.finders.CompressorFinder' to the STATICFILES_FINDERS setting.
+Exception Location:	C:\Users\sriva\Desktop\VillageTech_Project\venv\Lib\site-packages\compressor\utils\staticfiles.py, line 11, in <module>
+Raised during:	apps.core.views.HomeView
+Python Executable:	C:\Users\sriva\Desktop\VillageTech_Project\venv\Scripts\python.exe
+Python Version:	3.12.3
+Python Path:	
+['C:\\Users\\sriva\\Desktop\\VillageTech_Project\\VTech',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312',
+ 'C:\\Users\\sriva\\Desktop\\VillageTech_Project\\venv',
+ 'C:\\Users\\sriva\\Desktop\\VillageTech_Project\\venv\\Lib\\site-packages']
+Server time:	Thu, 02 Jul 2026 05:26:01 +0000
+
+Fix:
+
+
+TypeError at /admin/accounts/customuser/
+args or kwargs must be provided.
+Request Method:	GET
+Request URL:	http://127.0.0.1:8000/admin/accounts/customuser/
+Django Version:	6.0.6
+Exception Type:	TypeError
+Exception Value:	
+args or kwargs must be provided.
+Exception Location:	C:\Users\sriva\Desktop\VillageTech_Project\venv\Lib\site-packages\django\utils\html.py, line 137, in format_html
+Raised during:	django.contrib.admin.options.changelist_view
+Python Executable:	C:\Users\sriva\Desktop\VillageTech_Project\venv\Scripts\python.exe
+Python Version:	3.12.3
+Python Path:	
+['C:\\Users\\sriva\\Desktop\\VillageTech_Project\\VTech',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\sriva\\AppData\\Local\\Programs\\Python\\Python312',
+ 'C:\\Users\\sriva\\Desktop\\VillageTech_Project\\venv',
+ 'C:\\Users\\sriva\\Desktop\\VillageTech_Project\\venv\\Lib\\site-packages']
+Server time:	Thu, 02 Jul 2026 06:46:51 +0000
+Error during template rendering
+In template C:\Users\sriva\Desktop\VillageTech_Project\venv\Lib\site-packages\django\contrib\admin\templates\admin\change_list.html, error at line 87
+
+args or kwargs must be provided.
+
+

@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% load static seo_tags %}
+
+{% block title %}{{ post.seo_title|default:post.title }} - VTech Blog{% endblock %}
+{% block meta_description %}{{ post.seo_description|default:post.excerpt|default:post.content|striptags|truncatechars:160 }}{% endblock %}
+
+{% block json_ld %}
+{% url 'blog:list' as blog_list_url %}{% json_ld_breadcrumb "Home" "/" "Blog" blog_list_url post.title "" %}
+{% json_ld_article %}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-3">
+                <li class="breadcrumb-item"><a href="/" class="text-light opacity-75 text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'blog:list' %}" class="text-light opacity-75 text-decoration-none">Blog</a></li>
+                {% if post.category %}
+                <li class="breadcrumb-item"><a href="{% url 'blog:list' %}?category={{ post.category.slug }}" class="text-light opacity-75 text-decoration-none">{{ post.category.name }}</a></li>
+                {% endif %}
+                <li class="breadcrumb-item active text-light" aria-current="page">{{ post.title|truncatechars:40 }}</li>
+            </ol>
+        </nav>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-5 fw-bold">{{ post.title }}</h1>
+                <div class="d-flex justify-content-center flex-wrap gap-3 mt-3">
+                    {% if post.author %}
+                    <small class="opacity-75"><i class="bi bi-person me-1"></i>{{ post.author.full_name|default:post.author.email }}</small>
+                    {% endif %}
+                    {% if post.published_at %}
+                    <small class="opacity-75"><i class="bi bi-calendar me-1"></i>{{ post.published_at|date:"F d, Y" }}</small>
+                    {% endif %}
+                    <small class="opacity-75"><i class="bi bi-clock me-1"></i>{{ post.reading_time }} min read</small>
+                    <small class="opacity-75"><i class="bi bi-eye me-1"></i>{{ post.views }} views</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- Main Content -->
+            <div class="col-lg-8" data-aos="fade-right">
+
+                <!-- Featured Image -->
+                {% if post.featured_image %}
+                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy" class="img-fluid rounded-3 mb-4 shadow-sm w-100" style="max-height:450px;object-fit:cover;">
+                {% endif %}
+
+                <!-- Category & Tags -->
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    {% if post.category %}
+                    <a href="{% url 'blog:list' %}?category={{ post.category.slug }}" class="badge bg-primary text-decoration-none px-3 py-2">{{ post.category.name }}</a>
+                    {% endif %}
+                    {% for tag in post.tags.all %}
+                    <a href="{% url 'blog:list' %}?tag={{ tag.slug }}" class="badge bg-secondary text-decoration-none px-3 py-2">{{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+
+                <!-- Post Content -->
+                <div class="blog-content mb-5">
+                    {{ post.content|safe }}
+                </div>
+
+                <!-- Share Buttons -->
+                <div class="d-flex align-items-center gap-3 mb-5 p-4 bg-light rounded-3">
+                    <strong class="small">Share this post:</strong>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="bi bi-facebook me-1"></i>Facebook</a>
+                    <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ post.title }}" target="_blank" rel="noopener" class="btn btn-sm btn-dark"><i class="bi bi-twitter-x me-1"></i>Twitter</a>
+                    <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}&title={{ post.title }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+                </div>
+
+                <!-- Comments -->
+                <div class="comments-section">
+                    <h3 class="fw-bold mb-4">Comments ({{ comments|length }})</h3>
+
+                    {% if comments %}
+                    <div class="mb-5">
+                        {% for comment in comments %}
+                        <div class="d-flex mb-4 p-4 bg-light rounded-3">
+                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold me-3" style="width:44px;height:44px;flex-shrink:0;font-size:1.1rem;">{{ comment.name|first|upper }}</div>
+                            <div>
+                                <strong>{{ comment.name }}</strong>
+                                {% if comment.website %}
+                                <a href="{{ comment.website }}" target="_blank" rel="noopener" class="text-muted small ms-2"><i class="bi bi-link-45deg"></i></a>
+                                {% endif %}
+                                <br><small class="text-muted">{{ comment.created_at|date:"F d, Y \a\t g:i A" }}</small>
+                                <p class="mt-2 mb-0">{{ comment.body }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Comment Form -->
+                    <div class="bg-light p-4 p-md-5 rounded-3">
+                        <h4 class="fw-bold mb-3">Leave a Comment</h4>
+                        <form method="post" action="{% url 'blog:detail' post.slug %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-medium small">Name <span class="text-danger">*</span></label>
+                                    {{ comment_form.name }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-medium small">Email <span class="text-danger">*</span></label>
+                                    {{ comment_form.email }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-medium small">Website</label>
+                                    {{ comment_form.website }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-medium small">Comment <span class="text-danger">*</span></label>
+                                    {{ comment_form.body }}
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">Post Comment <i class="bi bi-send ms-2"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4" data-aos="fade-left">
+
+                <!-- Categories -->
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-folder text-primary me-2"></i>Categories</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <a href="{% url 'blog:list' %}" class="text-decoration-none d-flex justify-content-between text-muted">
+                                <span>All Categories</span>
+                                <span class="badge bg-secondary rounded-pill">{{ categories|length }}</span>
+                            </a>
+                        </li>
+                        {% for cat in categories %}
+                        <li class="mb-2">
+                            <a href="{% url 'blog:list' %}?category={{ cat.slug }}" class="text-decoration-none d-flex justify-content-between text-muted">
+                                <span>{{ cat.name }}</span>
+                                <span class="badge bg-secondary rounded-pill">{{ cat.post_count }}</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Tags -->
+                {% if tags %}
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-tags text-primary me-2"></i>Tags</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for tag in tags %}
+                        <a href="{% url 'blog:list' %}?tag={{ tag.slug }}" class="badge bg-secondary text-decoration-none px-3 py-2">{{ tag.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Recent Posts -->
+                {% if recent_posts %}
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-2"></i>Recent Posts</h5>
+                    <ul class="list-unstyled mb-0">
+                        {% for rp in recent_posts %}
+                        <li class="mb-3 pb-3 {% if not forloop.last %}border-bottom border-secondary{% endif %}">
+                            <a href="{% url 'blog:detail' rp.slug %}" class="text-decoration-none">
+                                <div class="d-flex">
+                                    {% if rp.featured_image %}
+                                    <img src="{{ rp.featured_image.url }}" alt="" loading="lazy" class="rounded me-3" style="width:60px;height:60px;object-fit:cover;">
+                                    {% else %}
+                                    <div class="bg-secondary rounded me-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;">
+                                        <i class="bi bi-file-text text-muted small"></i>
+                                    </div>
+                                    {% endif %}
+                                    <div>
+                                        <h6 class="mb-1 small text-dark">{{ rp.title|truncatechars:50 }}</h6>
+                                        <small class="text-muted">{{ rp.published_at|date:"M d, Y" }}</small>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Popular Posts -->
+                {% if popular_posts %}
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-fire text-primary me-2"></i>Popular Posts</h5>
+                    <ul class="list-unstyled mb-0">
+                        {% for pp in popular_posts %}
+                        <li class="mb-3 pb-3 {% if not forloop.last %}border-bottom border-secondary{% endif %}">
+                            <a href="{% url 'blog:detail' pp.slug %}" class="text-decoration-none">
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-primary me-3 rounded-circle" style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;">{{ forloop.counter }}</span>
+                                    <div>
+                                        <h6 class="mb-1 small text-dark">{{ pp.title|truncatechars:50 }}</h6>
+                                        <small class="text-muted"><i class="bi bi-eye me-1"></i>{{ pp.views }} views</small>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Related Posts -->
+                {% if related_posts %}
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-link text-primary me-2"></i>Related Posts</h5>
+                    <ul class="list-unstyled mb-0">
+                        {% for rp in related_posts %}
+                        <li class="mb-3 pb-3 {% if not forloop.last %}border-bottom border-secondary{% endif %}">
+                            <a href="{% url 'blog:detail' rp.slug %}" class="text-decoration-none">
+                                <div class="d-flex">
+                                    {% if rp.featured_image %}
+                                    <img src="{{ rp.featured_image.url }}" alt="" loading="lazy" class="rounded me-3" style="width:60px;height:60px;object-fit:cover;">
+                                    {% else %}
+                                    <div class="bg-secondary rounded me-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;">
+                                        <i class="bi bi-file-text text-muted small"></i>
+                                    </div>
+                                    {% endif %}
+                                    <div>
+                                        <h6 class="mb-1 small text-dark">{{ rp.title|truncatechars:50 }}</h6>
+                                        <small class="text-muted">{{ rp.published_at|date:"M d, Y" }}</small>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- CTA -->
+                <div class="bg-primary text-white p-4 rounded-3 text-center">
+                    <h5 class="fw-bold mb-2">Subscribe to Our Newsletter</h5>
+                    <p class="small opacity-90 mb-3">Get the latest posts delivered to your inbox.</p>
+                    <a href="/#newsletter-section" class="btn btn-light w-100">Subscribe <i class="bi bi-send ms-1"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

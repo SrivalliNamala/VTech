@@ -1,0 +1,13 @@
+Thank You for Contacting VTech
+===============================
+
+Hi {{ inquiry.name }},
+
+Thank you for reaching out to us! We have received your inquiry regarding {{ inquiry.get_subject_display }}.
+
+Our team will review your message and get back to you within 24 hours.
+
+In the meantime, feel free to browse our portfolio at {{ site_url }}/portfolio/ to see examples of our work.
+
+Best regards,
+The VTech Team

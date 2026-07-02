@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - VTech{% endblock %}
+{% block meta_description %}Get in touch with VTech. Contact us for software development, AI/ML, cloud, and digital transformation services.{% endblock %}
+
+{% block extra_head %}
+{% if site_settings and site_settings.map_embed_url %}
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></noscript>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Get in Touch</h1>
+        <p class="lead opacity-75">Have a project in mind? We'd love to hear from you</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- Contact Form -->
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Contact</span>
+                <h2 class="fw-bold mb-3">Let's Start a Conversation</h2>
+                <p class="text-muted mb-4">Fill out the form and our team will get back to you within 24 hours.</p>
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}<br>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'contact:contact' %}" id="contactForm">
+                    {% csrf_token %}
+                    {{ form.honeypot }}
+                    {{ form.timestamp }}
+                    {{ form.recaptcha_token }}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Full Name <span class="text-danger">*</span></label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Email <span class="text-danger">*</span></label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Phone</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                            <div class="text-danger small mt-1">{{ form.phone.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Company</label>
+                            {{ form.company }}
+                            {% if form.company.errors %}
+                            <div class="text-danger small mt-1">{{ form.company.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium small">Subject <span class="text-danger">*</span></label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                            <div class="text-danger small mt-1">{{ form.subject.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium small">Message <span class="text-danger">*</span></label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                            <div class="text-danger small mt-1">{{ form.message.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn">
+                                Send Message <i class="bi bi-send ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contact Info + Map -->
+            <div class="col-lg-5" data-aos="fade-left">
+
+                {% if contact_infos %}
+                    {% for info in contact_infos %}
+                    <div class="bg-light rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-building text-primary me-2"></i>{{ info.label }}
+                        </h5>
+                        <ul class="list-unstyled small mb-0">
+                            {% if info.address %}
+                            <li class="mb-2 d-flex">
+                                <i class="bi bi-geo-alt text-primary me-2 mt-1"></i>
+                                <span>{{ info.address|linebreaksbr }}</span>
+                            </li>
+                            {% endif %}
+                            {% if info.phone %}
+                            <li class="mb-2">
+                                <i class="bi bi-telephone text-primary me-2"></i>
+                                <a href="tel:{{ info.phone }}" class="text-decoration-none text-reset">{{ info.phone }}</a>
+                            </li>
+                            {% endif %}
+                            {% if info.email %}
+                            <li class="mb-2">
+                                <i class="bi bi-envelope text-primary me-2"></i>
+                                <a href="mailto:{{ info.email }}" class="text-decoration-none text-reset">{{ info.email }}</a>
+                            </li>
+                            {% endif %}
+                            {% if info.working_hours %}
+                            <li class="mb-0">
+                                <i class="bi bi-clock text-primary me-2"></i>{{ info.working_hours }}
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="bg-light rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-building text-primary me-2"></i>Head Office</h5>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-geo-alt text-primary me-2 mt-1"></i>
+                            <span>123 Tech Street, Suite 400<br>Silicon Valley, CA 94025<br>United States</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone text-primary me-2"></i>
+                            <a href="tel:+15551234567" class="text-decoration-none text-reset">+1 (555) 123-4567</a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope text-primary me-2"></i>
+                            <a href="mailto:hello@vtech.com" class="text-decoration-none text-reset">hello@vtech.com</a>
+                        </li>
+                        <li class="mb-0">
+                            <i class="bi bi-clock text-primary me-2"></i>Mon-Fri: 9 AM - 6 PM
+                        </li>
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Social Links -->
+                <div class="bg-light rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-share text-primary me-2"></i>Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        {% if site_settings.facebook_url %}
+                        <a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.twitter_url %}
+                        <a href="{{ site_settings.twitter_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.linkedin_url %}
+                        <a href="{{ site_settings.linkedin_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.instagram_url %}
+                        <a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.youtube_url %}
+                        <a href="{{ site_settings.youtube_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                        {% endif %}
+                        {% if not site_settings or not site_settings.facebook_url and not site_settings.twitter_url and not site_settings.linkedin_url and not site_settings.instagram_url and not site_settings.youtube_url %}
+                        <a href="#" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-github"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm rounded-circle" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;"><i class="bi bi-twitter-x"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Google Maps -->
+                {% if site_settings and site_settings.map_embed_url %}
+                <div class="rounded-4 overflow-hidden shadow-sm">
+                    <iframe
+                        src="{{ site_settings.map_embed_url }}"
+                        width="100%"
+                        height="280"
+                        style="border:0;"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="VTech Office Location">
+                    </iframe>
+                </div>
+                {% else %}
+                <div class="bg-light rounded-4 p-4 text-center text-muted">
+                    <i class="bi bi-map" style="font-size:2rem;"></i>
+                    <p class="small mt-2 mb-0">Map not configured. Add a Google Maps embed URL in site settings.</p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://www.google.com/recaptcha/api.js?render={{ recaptcha_site_key|default:'' }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var form = document.getElementById('contactForm');
+    var submitBtn = document.getElementById('submitBtn');
+    var timestampField = form.querySelector('input[name="timestamp"]');
+
+    // Set timestamp on page load
+    timestampField.value = Math.floor(Date.now() / 1000);
+
+    // reCAPTCHA v3
+    var siteKey = '{{ recaptcha_site_key|escapejs }}';
+
+    form.addEventListener('submit', function(e) {
+        if (!siteKey) return;
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Verifying...';
+
+        grecaptcha.ready(function() {
+            grecaptcha.execute(siteKey, {action: 'submit'}).then(function(token) {
+                document.getElementById('recaptcha_token').value = token;
+                HTMLFormElement.prototype.submit.call(form);
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Application Status - Careers at VTech{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Application Status</h1>
+        <p class="lead opacity-75">Track the progress of your job application</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8 mx-auto">
+
+                {% if application %}
+
+                <!-- Single Application Status -->
+                <div class="card border-0 rounded-4 p-4 p-lg-5 mb-4" data-aos="fade-up">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">{{ application.job.title }}</h4>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-person me-1"></i>{{ application.full_name }}
+                                &middot; <i class="bi bi-envelope me-1"></i>{{ application.email }}
+                            </p>
+                        </div>
+                        <span class="badge fs-6 px-3 py-2
+                            {% if application.status == 'pending' %}bg-warning text-dark
+                            {% elif application.status == 'reviewed' %}bg-info text-dark
+                            {% elif application.status == 'shortlisted' %}bg-primary
+                            {% elif application.status == 'interviewed' %}bg-info
+                            {% elif application.status == 'rejected' %}bg-danger
+                            {% elif application.status == 'hired' %}bg-success
+                            {% endif %}">
+                            {{ application.get_status_display }}
+                        </span>
+                    </div>
+
+                    <p class="text-muted small">
+                        <i class="bi bi-calendar me-1"></i> Applied on {{ application.applied_at|date:"F d, Y" }}
+                        {% if application.reviewed_at %}
+                        &middot; <i class="bi bi-check-circle me-1"></i> Last updated {{ application.reviewed_at|date:"F d, Y" }}
+                        {% endif %}
+                    </p>
+
+                    <p class="text-muted">Application ID: <strong>#{{ application.id }}</strong></p>
+
+                    <!-- Status Timeline -->
+                    <div class="mt-4">
+                        <h5 class="fw-bold mb-3">Progress</h5>
+                        <div class="timeline">
+                            {% with status_order='pending,reviewed,shortlisted,interviewed,hired' %}
+                            {% with current=application.status %}
+                            {% for s_value, s_label in application.Status.choices %}
+                            {% if s_value != 'rejected' %}
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="me-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center
+                                        {% if s_value == current %}bg-primary text-white
+                                        {% elif s_value == 'pending' and current != 'pending' or s_value == 'reviewed' and current in 'shortlisted,interviewed,hired' or s_value == 'shortlisted' and current in 'interviewed,hired' or s_value == 'interviewed' and current == 'hired' %}bg-success text-white
+                                        {% else %}bg-light text-muted{% endif %}"
+                                        style="width:36px;height:36px;font-size:0.85rem;">
+                                        {% if s_value == 'pending' %}<i class="bi bi-send"></i>
+                                        {% elif s_value == 'reviewed' %}<i class="bi bi-eye"></i>
+                                        {% elif s_value == 'shortlisted' %}<i class="bi bi-star"></i>
+                                        {% elif s_value == 'interviewed' %}<i class="bi bi-chat"></i>
+                                        {% elif s_value == 'hired' %}<i class="bi bi-trophy"></i>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div>
+                                    <strong class="d-block {% if s_value == current %}text-primary{% elif s_value == 'pending' and current != 'pending' or s_value == 'reviewed' and current in 'shortlisted,interviewed,hired' or s_value == 'shortlisted' and current in 'interviewed,hired' or s_value == 'interviewed' and current == 'hired' %}text-success{% else %}text-muted{% endif %}">
+                                        {{ s_label }}
+                                    </strong>
+                                    {% if s_value == current and application.reviewed_at and s_value != 'pending' %}
+                                    <small class="text-muted">{{ application.reviewed_at|date:"M d, Y" }}</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                            {% endwith %}
+                            {% endwith %}
+
+                            {% if application.status == 'rejected' %}
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="me-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-danger text-white" style="width:36px;height:36px;font-size:0.85rem;">
+                                        <i class="bi bi-x-lg"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <strong class="d-block text-danger">Not Selected</strong>
+                                    {% if application.reviewed_at %}
+                                    <small class="text-muted">{{ application.reviewed_at|date:"M d, Y" }}</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center" data-aos="fade-up">
+                    <a href="{% url 'careers:list' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left me-1"></i>Browse More Jobs
+                    </a>
+                </div>
+
+                {% elif lookup_email %}
+
+                <!-- Multiple Applications Lookup Results -->
+                <div class="card border-0 rounded-4 p-4 p-lg-5 mb-4" data-aos="fade-up">
+                    <h4 class="fw-bold mb-3">Applications for {{ lookup_email }}</h4>
+
+                    {% if applications %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Applied</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for app in applications %}
+                                <tr>
+                                    <td>{{ app.job.title }}</td>
+                                    <td><small>{{ app.applied_at|date:"M d, Y" }}</small></td>
+                                    <td>
+                                        <span class="badge
+                                            {% if app.status == 'pending' %}bg-warning text-dark
+                                            {% elif app.status == 'reviewed' %}bg-info text-dark
+                                            {% elif app.status == 'shortlisted' %}bg-primary
+                                            {% elif app.status == 'interviewed' %}bg-info
+                                            {% elif app.status == 'rejected' %}bg-danger
+                                            {% elif app.status == 'hired' %}bg-success
+                                            {% endif %}">
+                                            {{ app.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'careers:application_status' app.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">No applications found for this email.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-search text-muted" style="font-size:2.5rem;"></i>
+                        <h5 class="mt-3">No applications found</h5>
+                        <p class="text-muted">We could not find any applications associated with <strong>{{ lookup_email }}</strong>.</p>
+                        <a href="{% url 'careers:status_lookup' %}" class="btn btn-outline-primary">Try Again</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% else %}
+
+                <!-- Email Lookup Form -->
+                <div class="card border-0 rounded-4 p-4 p-lg-5" data-aos="fade-up">
+                    <h4 class="fw-bold mb-2">Check Your Application Status</h4>
+                    <p class="text-muted mb-4">Enter the email address you used when applying to see the status of all your applications.</p>
+
+                    <form method="get" action="{% url 'careers:status_lookup' %}">
+                        <div class="input-group input-group-lg">
+                            <input type="email" name="email" class="form-control" placeholder="your.email@example.com" required>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-search me-1"></i>Search
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        You can also find your application status link in the confirmation email you received after applying.
+                    </p>
+                </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

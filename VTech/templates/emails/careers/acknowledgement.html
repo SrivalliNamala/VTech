@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        .header { background: #2563eb; padding: 30px; text-align: center; }
+        .header h1 { color: #fff; margin: 0; font-size: 22px; }
+        .body { padding: 30px; }
+        .body p { color: #374151; line-height: 1.6; }
+        .footer { padding: 20px 30px; background: #f9fafb; text-align: center; font-size: 12px; color: #9ca3af; }
+        .button { display: inline-block; padding: 12px 24px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Application Received</h1>
+        </div>
+        <div class="body">
+            <p>Hi <strong>{{ application.full_name }}</strong>,</p>
+            <p>Thank you for applying for the <strong>{{ job.title }}</strong> position at VTech!</p>
+            <p>We have received your application and our hiring team will review it carefully. If your qualifications match our requirements, we will reach out to you for the next steps.</p>
+
+            <div style="background:#f9fafb;border-radius:8px;padding:16px;margin:24px 0;">
+                <p style="margin:0 0 8px;font-size:13px;color:#6b7280;"><strong>Application Summary</strong></p>
+                <table style="width:100%;font-size:14px;">
+                    <tr>
+                        <td style="color:#6b7280;padding:4px 0;">Position:</td>
+                        <td style="padding:4px 0;"><strong>{{ job.title }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="color:#6b7280;padding:4px 0;">Location:</td>
+                        <td style="padding:4px 0;">{{ job.location|default:"Remote" }}</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#6b7280;padding:4px 0;">Application ID:</td>
+                        <td style="padding:4px 0;"><strong>#{{ application.id }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="color:#6b7280;padding:4px 0;">Submitted:</td>
+                        <td style="padding:4px 0;">{{ application.applied_at|date:"F d, Y" }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <p>You can track the status of your application anytime using the link below.</p>
+            <p style="text-align:center;margin:30px 0;">
+                <a href="{{ site_url }}{% url 'careers:application_status' application.id %}" class="button">Track Your Application</a>
+            </p>
+            <p>Best regards,<br><strong>The VTech Hiring Team</strong></p>
+        </div>
+        <div class="footer">
+            <p>&copy; {% now "Y" %} VTech. All rights reserved.</p>
+            <p>{{ site_url }}</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FAQ - VTech{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Frequently Asked Questions</h1>
+        <p class="lead opacity-75">Find answers to common questions about our services</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    {% for category in faq_categories %}
+                    {% if category.faqs.all %}
+                    <h5 class="mt-4 mb-3 fw-bold" data-aos="fade-up">{{ category.name }}</h5>
+                    {% for faq in category.faqs.all %}
+                    {% if faq.is_published %}
+                    <div class="accordion-item mb-2 border-0 rounded-3 shadow-sm" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ faq.id }}">
+                                {{ faq.question }}
+                            </button>
+                        </h2>
+                        <div id="faq{{ faq.id }}" class="accordion-collapse collapse{% if forloop.parentloop.first and forloop.first %} show{% endif %}" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">{{ faq.answer|safe }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                    {% endfor %}
+                    {% if uncategorized_faqs %}
+                    <h5 class="mt-4 mb-3 fw-bold" data-aos="fade-up">General</h5>
+                    {% for faq in uncategorized_faqs %}
+                    <div class="accordion-item mb-2 border-0 rounded-3 shadow-sm" data-aos="fade-up">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ faq.id }}">
+                                {{ faq.question }}
+                            </button>
+                        </h2>
+                        <div id="faq{{ faq.id }}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">{{ faq.answer|safe }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    {% if not faq_categories and not uncategorized_faqs %}
+                    <div class="text-center text-muted">No FAQs available yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

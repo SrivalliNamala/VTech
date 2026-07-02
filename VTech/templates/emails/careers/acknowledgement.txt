@@ -1,0 +1,19 @@
+Application Received
+====================
+Hi {{ application.full_name }},
+
+Thank you for applying for the {{ job.title }} position at VTech!
+
+We have received your application and our hiring team will review it carefully. If your qualifications match our requirements, we will reach out to you for the next steps.
+
+Application Summary:
+- Position: {{ job.title }}
+- Location: {{ job.location|default:"Remote" }}
+- Application ID: #{{ application.id }}
+- Submitted: {{ application.applied_at|date:"F d, Y" }}
+
+You can track the status of your application here:
+{{ site_url }}{% url 'careers:application_status' application.id %}
+
+Best regards,
+The VTech Hiring Team

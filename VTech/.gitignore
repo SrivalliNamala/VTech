@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+env/
+
+# Environment variables
+.env
+
+# Django
+*.log
+logs/
+db.sqlite3
+static/
+media/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+deploy/nginx/ssl/
+
+# Coverage
+.coverage
+htmlcov/
+coverage.xml

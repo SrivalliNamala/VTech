@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Portfolio - VTech{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Our Portfolio</h1>
+        <p class="lead opacity-75">Showcasing our best work across industries</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        {% regroup projects by client as project_list %}
+        <div class="text-center mb-4" data-aos="fade-up">
+            <div class="btn-group flex-wrap" role="group">
+                <button class="filter-btn active" data-filter="all">All</button>
+                {% for group in project_list %}
+                <button class="filter-btn" data-filter="{{ group.grouper|slugify }}">{{ group.grouper|default:"Other" }}</button>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4 portfolio-item" data-category="{{ project.client|slugify|default:'other' }}">
+                <div class="portfolio-card">
+                    {% if project.thumbnail %}
+                    <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" loading="lazy" style="height:220px;width:100%;object-fit:cover;">
+                    {% else %}
+                    <div class="bg-light" style="height:220px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-image text-muted" style="font-size:3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="p-4">
+                        <span class="badge bg-primary mb-2">{{ project.client|default:"Featured" }}</span>
+                        <h5>{{ project.title }}</h5>
+                        <p class="text-muted small mb-3">{{ project.description|striptags|truncatechars:100 }}</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            {% for tech in project.technologies.all %}
+                            <span class="badge bg-light text-dark">{{ tech.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No projects available yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

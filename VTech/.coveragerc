@@ -1,0 +1,25 @@
+[run]
+source = .
+omit =
+    */migrations/*
+    */tests/*
+    */venv/*
+    manage.py
+    VTech/settings/*
+    VTech/wsgi.py
+    VTech/asgi.py
+    */admin.py
+    */apps.py
+    */__init__.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __str__
+    def __repr__
+    def get_short_name
+    def get_full_name
+    raise NotImplementedError
+    if __name__ == '__main__'
+    self.assertRaises
+    self.fail

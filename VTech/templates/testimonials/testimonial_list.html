@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Testimonials - What Our Clients Say - VTech{% endblock %}
+
+{% block meta_description %}Read what our clients have to say about working with VTech. Real reviews from real businesses we have helped transform with technology.{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">What Our Clients Say</h1>
+        <p class="lead opacity-75">Real feedback from the businesses we have helped transform</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        {% if testimonials %}
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="testimonial-card h-100 d-flex flex-column">
+                    <div class="text-warning mb-2">
+                        {% for i in "12345"|make_list %}
+                        <i class="bi {% if forloop.counter <= testimonial.rating %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="flex-grow-1 mb-3">"{{ testimonial.content }}"</p>
+                    <div class="d-flex align-items-center mt-auto">
+                        {% if testimonial.photo %}
+                        <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.client_name }}" loading="lazy" class="rounded-circle" style="width:48px;height:48px;object-fit:cover;">
+                        {% else %}
+                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold" style="width:48px;height:48px;font-size:1.2rem;">{{ testimonial.client_name|first }}</div>
+                        {% endif %}
+                        <div class="ms-3">
+                            <strong class="d-block">{{ testimonial.client_name }}</strong>
+                            <small class="text-muted">
+                                {% if testimonial.designation %}{{ testimonial.designation }}{% endif %}
+                                {% if testimonial.company %}{% if testimonial.designation %}, {% endif %}{{ testimonial.company }}{% endif %}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="text-center mt-5" data-aos="fade-up">
+            <nav>
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">&laquo; First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-5" data-aos="fade-up">
+            <i class="bi bi-chat-quote text-muted" style="font-size:3rem;"></i>
+            <h5 class="mt-3">No testimonials yet</h5>
+            <p class="text-muted">Check back soon for client reviews and feedback.</p>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'core:home' %}#testimonials" class="text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>Back to Homepage
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

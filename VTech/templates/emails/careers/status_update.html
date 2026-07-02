@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        .header { background: #2563eb; padding: 30px; text-align: center; }
+        .header h1 { color: #fff; margin: 0; font-size: 22px; }
+        .body { padding: 30px; }
+        .body p { color: #374151; line-height: 1.6; }
+        .footer { padding: 20px 30px; background: #f9fafb; text-align: center; font-size: 12px; color: #9ca3af; }
+        .button { display: inline-block; padding: 12px 24px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+        .status-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-reviewed { background: #dbeafe; color: #1e40af; }
+        .status-shortlisted { background: #ede9fe; color: #5b21b6; }
+        .status-interviewed { background: #cffafe; color: #155e75; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        .status-hired { background: #d1fae5; color: #065f46; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Application Status Update</h1>
+        </div>
+        <div class="body">
+            <p>Hi <strong>{{ application.full_name }}</strong>,</p>
+            <p>Your application for <strong>{{ job.title }}</strong> at VTech has been updated.</p>
+
+            <div style="text-align:center;margin:30px 0;">
+                <p style="color:#6b7280;margin-bottom:8px;">Current Status:</p>
+                <span class="status-badge status-{{ application.status }}">{{ application.get_status_display }}</span>
+            </div>
+
+            <p>You can view the full details of your application status by clicking the button below.</p>
+            <p style="text-align:center;margin:30px 0;">
+                <a href="{{ site_url }}{% url 'careers:application_status' application.id %}" class="button">View Application Status</a>
+            </p>
+            <p>Best regards,<br><strong>The VTech Hiring Team</strong></p>
+        </div>
+        <div class="footer">
+            <p>&copy; {% now "Y" %} VTech. All rights reserved.</p>
+            <p>{{ site_url }}</p>
+        </div>
+    </div>
+</body>
+</html>

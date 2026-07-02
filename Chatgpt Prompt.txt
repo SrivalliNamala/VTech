@@ -1,0 +1,568 @@
+Prompt 1: Project Planning
+Act as a senior Django architect.
+
+I want to build a professional Software Solutions company website using Django.
+
+The website should be scalable, secure, responsive, SEO-friendly, and production-ready.
+
+First, create a complete project plan including:
+
+1. Folder structure
+2. Django apps needed
+3. Database models
+4. User roles
+5. Website pages
+6. Admin features
+7. APIs if needed
+8. Security considerations
+9. Deployment architecture
+10. Future scalability
+
+Do not generate code yet.
+
+
+Prompt 2: Create Django Project
+Now generate the Django project.
+
+Requirements:
+
+- Django latest version
+- PostgreSQL support
+- Virtual environment
+- Environment variables using python-decouple
+- Separate settings for development and production
+- Static and media configuration
+- Logging configuration
+- Custom User Model
+- Clean project structure
+
+Generate step-by-step code with explanations.
+
+
+Prompt 3: Create Apps
+Create the Django apps for this project.
+
+Apps:
+
+- accounts
+- core
+- services
+- portfolio
+- blog
+- careers
+- contact
+- testimonials
+- faq
+- dashboard
+
+Explain why each app exists.
+
+Generate the commands and folder structure.
+
+
+
+Prompt 4: Database Models
+Generate complete Django models.
+
+Include:
+
+Accounts
+- Custom User
+- Profile
+
+Services
+- Service
+- Category
+- Features
+
+Portfolio
+- Project
+- Technologies
+- Gallery Images
+
+Blog
+- Category
+- Blog Post
+- Tags
+
+Testimonials
+- Client
+- Testimonial
+
+Careers
+- Job Opening
+- Application
+
+Contact
+- Contact Form
+- Inquiry
+
+FAQ
+
+Include:
+
+- verbose names
+- ordering
+- Meta class
+- __str__()
+- image fields
+- timestamps
+- slug fields
+- SEO fields
+
+
+Prompt 5: Django Admin
+Generate professional Django admin customization.
+
+Include:
+
+- Search
+- Filters
+- Inline models
+- Image preview
+- Rich text
+- Slug auto generation
+- Read-only fields
+- List display
+- Pagination
+- Admin dashboard improvements
+
+
+Prompt 6: Authentication
+Implement authentication.
+
+Features:
+
+- Register
+- Login
+- Logout
+- Email verification
+- Password reset
+- Change password
+- Profile management
+- Remember me
+- Social login (Google & GitHub)
+
+Use Django authentication best practices.
+
+
+Prompt 7: Frontend Design
+Create a modern responsive frontend.
+
+Technology:
+
+- Bootstrap 5
+or
+- Tailwind CSS
+
+Pages:
+
+Home
+About
+Services
+Portfolio
+Blog
+Careers
+Contact
+FAQ
+
+Design should resemble modern software company websites.
+
+Generate:
+
+base.html
+
+navbar
+
+footer
+
+responsive layout
+
+dark mode support
+
+animations
+
+mobile menu
+
+
+Prompt 8: Home Page
+Generate the homepage.
+
+Include:
+
+Hero section
+
+Company introduction
+
+Services
+
+Statistics
+
+Technologies
+
+Portfolio preview
+
+Testimonials
+
+Clients
+
+Call To Action
+
+Latest blogs
+
+Contact section
+
+Newsletter
+
+Everything should use dynamic Django models.
+
+
+
+Prompt 9: Services Module
+Generate complete CRUD for services.
+
+Include:
+
+List page
+
+Detail page
+
+Category filter
+
+Search
+
+Pagination
+
+SEO-friendly URLs
+
+Admin CRUD
+
+Bootstrap templates
+
+
+Prompt 10: Portfolio Module
+Create a portfolio section.
+
+Each project contains:
+
+Title
+
+Description
+
+Technology Stack
+
+Client
+
+Duration
+
+Images
+
+Live Demo
+
+GitHub Link
+
+Case Study
+
+Filtering by technology
+
+Search
+
+Pagination
+
+
+Prompt 11: Blog Module
+Generate a complete blog.
+
+Features:
+
+Categories
+
+Tags
+
+Comments
+
+Related posts
+
+Search
+
+Pagination
+
+SEO
+
+Rich text editor
+
+Reading time
+
+Featured image
+
+Recent posts
+
+Popular posts
+
+
+Prompt 12: Contact System
+Create a contact system.
+
+Features:
+
+Contact form
+
+Validation
+
+Store messages
+
+Send email
+
+Auto reply
+
+Spam protection
+
+Google reCAPTCHA
+
+Google Maps
+
+Office information
+
+
+
+Prompt 13: Careers Module
+Generate careers section.
+
+Features:
+
+Job listings
+
+Apply online
+
+Resume upload
+
+Status tracking
+
+Admin review
+
+Email notification
+
+Application management
+
+
+Prompt 14: Testimonials
+Generate testimonials.
+
+Include:
+
+Client photo
+
+Company
+
+Designation
+
+Rating
+
+Review
+
+Homepage carousel
+
+Admin approval
+
+
+
+Prompt 15: Dashboard
+Create an admin dashboard.
+
+Include:
+
+Statistics
+
+Charts
+
+Recent inquiries
+
+Recent applications
+
+Recent blogs
+
+Portfolio analytics
+
+User analytics
+
+Export reports
+
+
+Prompt 16: SEO
+Implement SEO.
+
+Include:
+
+Meta tags
+
+Open Graph
+
+Twitter cards
+
+XML sitemap
+
+Robots.txt
+
+Schema.org
+
+Canonical URLs
+
+Breadcrumbs
+
+SEO model fields
+
+
+Prompt 17: Performance
+Optimize the website.
+
+Include:
+
+Caching
+
+Database optimization
+
+Lazy loading
+
+Compressed images
+
+Minified CSS
+
+Minified JS
+
+Pagination
+
+Query optimization
+
+CDN support
+
+
+Prompt 18: Security
+Implement production-grade security.
+
+Include:
+
+CSRF
+
+XSS protection
+
+SQL injection prevention
+
+Rate limiting
+
+HTTPS
+
+Security headers
+
+Password policy
+
+Session security
+
+Secure cookies
+
+
+Prompt 19: Testing
+Generate tests.
+
+Include:
+
+Unit tests
+
+Integration tests
+
+Model tests
+
+View tests
+
+Authentication tests
+
+Forms tests
+
+API tests
+
+Coverage report
+
+
+Prompt 20: Deployment
+Deploy the Django project.
+
+Include:
+
+Docker
+
+Docker Compose
+
+Nginx
+
+Gunicorn
+
+PostgreSQL
+
+GitHub Actions
+
+Environment variables
+
+AWS deployment
+
+DigitalOcean deployment
+
+SSL configuration
+
+Backup strategy
+
+Monitoring
+
+Logging
+
+
+Prompt 21: Extra Features
+Add advanced features.
+
+Include:
+
+Live chat
+
+Newsletter
+
+WhatsApp integration
+
+Chatbot
+
+Service request form
+
+Quote generator
+
+Invoice generation
+
+PDF generation
+
+REST API
+
+JWT authentication
+
+GraphQL
+
+Webhook support
+
+Notifications
+
+Activity logs
+
+Analytics
+Suggested development order
+Project planning
+Django project setup
+Database models
+Authentication
+Admin customization
+Frontend templates
+Services module
+Portfolio module
+Blog module
+Contact and careers
+Dashboard
+SEO and performance
+Security and testing
+Deployment
+Advanced features
+
+This incremental approach helps the AI produce cleaner, more maintainable code and makes it easier to test each component before moving to the next.

@@ -1,0 +1,103 @@
+{% extends "admin/index.html" %}
+{% load i18n dashboard_tags %}
+
+{% block content %}
+<div id="content-main">
+    {% get_admin_stats as stats %}
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#10b981; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.users }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Users" %}</p>
+        </div>
+        <div style="background:#3b82f6; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.services }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Active Services" %}</p>
+        </div>
+        <div style="background:#8b5cf6; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.projects }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Projects" %}</p>
+        </div>
+        <div style="background:#f59e0b; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.posts }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Published Posts" %}</p>
+        </div>
+        <div style="background:#ef4444; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.inquiries }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Unread Inquiries" %}</p>
+        </div>
+        <div style="background:#f97316; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.applications }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Pending Applications" %}</p>
+        </div>
+        <div style="background:#ec4899; color:white; padding:20px; border-radius:8px;">
+            <h3 style="margin:0 0 4px; font-size:28px;">{{ stats.testimonials }}</h3>
+            <p style="margin:0; opacity:0.9;">{% trans "Pending Reviews" %}</p>
+        </div>
+    </div>
+
+    {{ block.super }}
+</div>
+{% endblock %}
+
+{% block sidebar %}
+<div id="content-related">
+    {% get_recent_inquiries as recent_inquiries %}
+    <div class="module" style="margin-bottom:16px;">
+        <h2>{% trans "Recent Inquiries" %}</h2>
+        <table style="width:100%;">
+            <thead><tr><th>{% trans "Name" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Date" %}</th></tr></thead>
+            <tbody>
+            {% for inquiry in recent_inquiries %}
+            <tr>
+                <td><a href="{% url 'admin:contact_inquiry_change' inquiry.id %}">{{ inquiry.name }}</a></td>
+                <td>{{ inquiry.get_subject_display }}</td>
+                <td>{{ inquiry.created_at|date:"M d, H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">{% trans "No inquiries" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% get_recent_applications as recent_applications %}
+    <div class="module">
+        <h2>{% trans "Recent Applications" %}</h2>
+        <table style="width:100%;">
+            <thead><tr><th>{% trans "Name" %}</th><th>{% trans "Position" %}</th><th>{% trans "Status" %}</th></tr></thead>
+            <tbody>
+            {% for app in recent_applications %}
+            <tr>
+                <td><a href="{% url 'admin:careers_jobapplication_change' app.id %}">{{ app.full_name }}</a></td>
+                <td>{{ app.job.title }}</td>
+                <td>{{ app.get_status_display }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">{% trans "No applications" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% get_recent_posts as recent_posts %}
+    <div class="module">
+        <h2>{% trans "Recent Posts" %}</h2>
+        <table style="width:100%;">
+            <thead><tr><th>{% trans "Title" %}</th><th>{% trans "Author" %}</th><th>{% trans "Status" %}</th></tr></thead>
+            <tbody>
+            {% for post in recent_posts %}
+            <tr>
+                <td><a href="{% url 'admin:blog_post_change' post.id %}">{{ post.title|truncatechars:40 }}</a></td>
+                <td>{{ post.author|default:"—" }}</td>
+                <td>{% if post.is_published %}{% trans "Published" %}{% else %}{% trans "Draft" %}{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">{% trans "No posts" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {{ block.super }}
+</div>
+{% endblock %}

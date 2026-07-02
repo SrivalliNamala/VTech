@@ -1,0 +1,13 @@
+New Contact Inquiry
+====================
+Subject: {{ inquiry.get_subject_display }}
+Name: {{ inquiry.name }}
+Email: {{ inquiry.email }}
+{% if inquiry.phone %}Phone: {{ inquiry.phone }}{% endif %}
+{% if inquiry.company %}Company: {{ inquiry.company }}{% endif %}
+
+Message:
+{{ inquiry.message }}
+{% if inquiry.ip_address %}
+IP Address: {{ inquiry.ip_address }}
+{% endif %}

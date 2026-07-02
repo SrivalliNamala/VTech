@@ -1,0 +1,14 @@
+Application Status Update
+=========================
+
+Hi {{ application.full_name }},
+
+Your application for {{ job.title }} at VTech has been updated.
+
+Current Status: {{ application.get_status_display }}
+
+View your full application status:
+{{ site_url }}{% url 'careers:application_status' application.id %}
+
+Best regards,
+The VTech Hiring Team

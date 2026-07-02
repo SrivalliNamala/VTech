@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services - VTech{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Our Services</h1>
+        <p class="lead opacity-75">End-to-end software solutions tailored to your business</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            {% for category in categories %}
+            {% for service in category.services.all %}
+            {% if service.is_active %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.parentloop.counter0|add:forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="service-card p-4 h-100">
+                    <div class="icon-box mb-3"><i class="bi {{ service.icon|default:category.icon|default:'bi-gear' }}"></i></div>
+                    <h4 class="h5">{{ service.title }}</h4>
+                    <p class="text-muted small">{{ service.short_description }}</p>
+                    {% if service.features.all %}
+                    <ul class="list-unstyled small text-muted">
+                        {% for feature in service.features.all %}
+                        <li><i class="bi {{ feature.icon|default:'bi-check2' }} text-primary me-1"></i> {{ feature.title }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% empty %}
+            <div class="col-12 text-center text-muted">No services available at the moment.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light text-center">
+    <div class="container" data-aos="fade-up">
+        <h2 class="fw-bold mb-3">Not Sure What You Need?</h2>
+        <p class="text-muted mb-4">Schedule a free consultation and we'll help you figure it out.</p>
+        <a href="/contact/" class="btn btn-primary btn-lg px-5">Book a Consultation</a>
+    </div>
+</section>
+
+{% endblock %}

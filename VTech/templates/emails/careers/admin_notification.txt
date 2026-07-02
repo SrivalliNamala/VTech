@@ -1,0 +1,16 @@
+New Job Application
+===================
+Position: {{ job.title }}
+Applicant: {{ application.full_name }}
+Email: {{ application.email }}
+{% if application.phone %}Phone: {{ application.phone }}{% endif %}
+{% if application.resume %}Resume: {{ site_url }}{{ application.resume.url }}{% endif %}
+{% if application.portfolio_url %}Portfolio: {{ application.portfolio_url }}{% endif %}
+{% if application.linkedin_url %}LinkedIn: {{ application.linkedin_url }}{% endif %}
+
+{% if application.cover_letter %}
+Cover Letter:
+{{ application.cover_letter }}
+{% endif %}
+
+Review in admin: {{ site_url }}/admin/careers/jobapplication/{{ application.id }}/change/

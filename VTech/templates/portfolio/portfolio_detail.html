@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% load static seo_tags %}
+
+{% block title %}{{ project.seo_title|default:project.title }} - VTech Portfolio{% endblock %}
+{% block meta_description %}{{ project.seo_description|default:project.description|striptags|truncatechars:160 }}{% endblock %}
+
+{% block json_ld %}
+{% url 'portfolio:list' as portfolio_list_url %}{% json_ld_breadcrumb "Home" "/" "Portfolio" portfolio_list_url project.title "" %}
+{% json_ld_webpage %}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-3">
+                <li class="breadcrumb-item"><a href="/" class="text-light opacity-75 text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'portfolio:list' %}" class="text-light opacity-75 text-decoration-none">Portfolio</a></li>
+                <li class="breadcrumb-item active text-light" aria-current="page">{{ project.title }}</li>
+            </ol>
+        </nav>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-5 fw-bold">{{ project.title }}</h1>
+                <p class="lead opacity-75 mb-0">{{ project.client|default:"Featured Project" }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Main Content -->
+            <div class="col-lg-8" data-aos="fade-right">
+
+                <!-- Thumbnail -->
+                {% if project.thumbnail %}
+                <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" loading="lazy" class="img-fluid rounded-3 mb-4 shadow-sm w-100" style="max-height:450px;object-fit:cover;">
+                {% endif %}
+
+                <!-- Description -->
+                {% if project.description %}
+                <div class="mb-5">
+                    <h3 class="fw-bold mb-3">Project Overview</h3>
+                    <div class="project-content">{{ project.description|safe }}</div>
+                </div>
+                {% endif %}
+
+                <!-- Gallery -->
+                {% if gallery %}
+                <div class="mb-5">
+                    <h3 class="fw-bold mb-3">Gallery</h3>
+                    <div class="row g-3">
+                        {% for image in gallery %}
+                        <div class="col-md-6">
+                            <a href="{{ image.image.url }}" data-lightbox="project-gallery" data-title="{{ image.alt_text|default:project.title }}">
+                                <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:project.title }}" loading="lazy" class="img-fluid rounded-3 shadow-sm w-100" style="height:220px;object-fit:cover;">
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Case Study -->
+                {% if project.challenge or project.solution or project.results %}
+                <div class="case-study-section">
+                    <h3 class="fw-bold mb-4">Case Study</h3>
+
+                    {% if project.challenge %}
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle me-2"></i>The Challenge</h5>
+                        <div class="project-content">{{ project.challenge|safe }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if project.solution %}
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-lightbulb me-2"></i>Our Solution</h5>
+                        <div class="project-content">{{ project.solution|safe }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if project.results %}
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-success"><i class="bi bi-graph-up-arrow me-2"></i>The Results</h5>
+                        <div class="project-content">{{ project.results|safe }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4" data-aos="fade-left">
+
+                <!-- Quick Info -->
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>Project Info</h5>
+                    <ul class="list-unstyled small mb-0">
+                        {% if project.client %}
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-person text-primary me-2 mt-1"></i>
+                            <div><strong>Client</strong><br>{{ project.client }}</div>
+                        </li>
+                        {% endif %}
+                        {% if project.duration %}
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-clock text-primary me-2 mt-1"></i>
+                            <div><strong>Duration</strong><br>{{ project.duration }}</div>
+                        </li>
+                        {% endif %}
+                        {% if project.completion_date %}
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-calendar-check text-primary me-2 mt-1"></i>
+                            <div><strong>Completed</strong><br>{{ project.completion_date|date:"F Y" }}</div>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- Technologies -->
+                {% if project.technologies.all %}
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-cpu text-primary me-2"></i>Technology Stack</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for tech in project.technologies.all %}
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2" style="background:rgba(37,99,235,0.15)!important;">{{ tech.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Links -->
+                {% if project.live_url or project.github_url %}
+                <div class="bg-light p-4 rounded-3 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-link-45deg text-primary me-2"></i>Links</h5>
+                    <div class="d-grid gap-2">
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-primary">
+                            <i class="bi bi-globe me-2"></i>Live Demo
+                        </a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-dark">
+                            <i class="bi bi-github me-2"></i>View Source
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- CTA -->
+                <div class="bg-primary text-white p-4 rounded-3 text-center">
+                    <h5 class="fw-bold mb-2">Need Something Similar?</h5>
+                    <p class="small opacity-90 mb-3">Let's build something great together.</p>
+                    <a href="{% url 'contact:contact' %}" class="btn btn-light w-100">Start a Project <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Projects -->
+{% if related_projects %}
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">More Projects</h2>
+            <p class="section-subtitle">Explore other work from our portfolio</p>
+        </div>
+        <div class="row g-4">
+            {% for related in related_projects %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <a href="{% url 'portfolio:detail' related.slug %}" class="text-decoration-none">
+                    <div class="portfolio-card h-100">
+                        {% if related.thumbnail %}
+                        <img src="{{ related.thumbnail.url }}" alt="{{ related.title }}" loading="lazy" style="height:200px;width:100%;object-fit:cover;">
+                        {% else %}
+                        <div class="bg-light" style="height:200px;display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-image text-muted" style="font-size:3rem;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="p-4">
+                            <h5>{{ related.title }}</h5>
+                            <p class="text-muted small mb-0">{{ related.description|striptags|truncatechars:80 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.min.css">
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/js/lightbox.min.js"></script>
+<script>
+lightbox.option({
+    'resizeDuration': 200,
+    'wrapAround': true,
+    'albumLabel': 'Image %1 of %2'
+});
+</script>
+{% endblock %}

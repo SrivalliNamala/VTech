@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Blog - VTech{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Our Blog</h1>
+        <p class="lead opacity-75">Insights, tutorials, and stories from our team</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="blog-card">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy" style="height:200px;width:100%;object-fit:cover;">
+                    {% else %}
+                    <div class="bg-light" style="height:200px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-file-text text-muted" style="font-size:3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="p-4">
+                        <div class="d-flex gap-2 mb-2">
+                            {% if post.category %}<span class="badge bg-primary">{{ post.category.name }}</span>{% endif %}
+                            <small class="text-muted">{{ post.reading_time }} min read</small>
+                        </div>
+                        <h5>{{ post.title }}</h5>
+                        <p class="text-muted small">{{ post.excerpt|default:post.content|striptags|truncatechars:120 }}</p>
+                        <a href="{% url 'core:blog' %}" class="text-decoration-none fw-medium">Read More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No posts published yet.</div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="text-center mt-4" data-aos="fade-up">
+            <nav>
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page=1">&laquo; First</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if num == page_obj.number %}active{% endif %}"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a></li>
+                    {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

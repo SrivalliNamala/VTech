@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Careers - Join Our Team at VTech{% endblock %}
+
+{% block meta_description %}Explore open positions at VTech. We are hiring software engineers, designers, project managers, and more. Apply online today.{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold">Join Our Team</h1>
+        <p class="lead opacity-75">Help us build the future of technology</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                <h2 class="fw-bold mb-3">Why Work at VTech?</h2>
+                <p class="text-muted">We are a team of innovators, problem-solvers, and technology enthusiasts. Join us and work on exciting projects that make a real impact.</p>
+            </div>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-6" data-aos="fade-up">
+                <div class="text-center p-3">
+                    <i class="bi bi-house-heart text-primary" style="font-size:2rem;"></i>
+                    <h6 class="mt-2">Remote-Friendly</h6>
+                    <small class="text-muted">Work from anywhere</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center p-3">
+                    <i class="bi bi-graph-up-arrow text-primary" style="font-size:2rem;"></i>
+                    <h6 class="mt-2">Growth</h6>
+                    <small class="text-muted">Career development</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center p-3">
+                    <i class="bi bi-people text-primary" style="font-size:2rem;"></i>
+                    <h6 class="mt-2">Great Team</h6>
+                    <small class="text-muted">Collaborative culture</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center p-3">
+                    <i class="bi bi-cash-stack text-primary" style="font-size:2rem;"></i>
+                    <h6 class="mt-2">Competitive Pay</h6>
+                    <small class="text-muted">Top market salaries</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="row mb-4 g-3 align-items-center" data-aos="fade-up">
+            <div class="col-lg-8">
+                <div class="btn-group flex-wrap" role="group">
+                    <a href="{% url 'careers:list' %}" class="filter-btn {% if not current_type and not current_department %}active{% endif %}">All</a>
+                    {% for type_value, type_label in job_types %}
+                    <a href="{% url 'careers:list' %}?type={{ type_value }}" class="filter-btn {% if current_type == type_value %}active{% endif %}">{{ type_label }}</a>
+                    {% endfor %}
+                </div>
+                {% if departments %}
+                <div class="btn-group flex-wrap mt-2" role="group">
+                    {% for dept in departments %}
+                    <a href="{% url 'careers:list' %}?department={{ dept }}" class="filter-btn filter-btn-sm {% if current_department == dept %}active{% endif %}">{{ dept }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-4">
+                <form method="get" class="d-flex">
+                    {% if current_type %}<input type="hidden" name="type" value="{{ current_type }}">{% endif %}
+                    {% if current_department %}<input type="hidden" name="department" value="{{ current_department }}">{% endif %}
+                    <div class="input-group">
+                        <input type="text" name="q" class="form-control" placeholder="Search jobs..." value="{{ current_query }}">
+                        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Results info -->
+        {% if current_query or current_type or current_department %}
+        <div class="mb-4" data-aos="fade-up">
+            <p class="text-muted small mb-0">
+                Showing {{ page_obj.start_index|default:0 }}–{{ page_obj.end_index|default:0 }} of {{ paginator.count|default:0 }} job{{ paginator.count|pluralize }}
+                {% if current_query %}for "<strong>{{ current_query }}</strong>"{% endif %}
+                {% if current_type %}in <strong>{{ current_type|title }}</strong>{% endif %}
+                {% if current_department %}in <strong>{{ current_department }}</strong>{% endif %}
+                — <a href="{% url 'careers:list' %}" class="text-decoration-none">Clear all filters</a>
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- Job List -->
+        <div class="row g-3">
+            {% for job in jobs %}
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="feature-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h5 class="mb-1">{{ job.title }}</h5>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <span class="badge bg-primary bg-opacity-10 text-primary" style="background:rgba(37,99,235,0.15)!important;">
+                                    <i class="bi bi-geo-alt me-1"></i>{{ job.location|default:"Remote" }}
+                                </span>
+                                <span class="badge bg-info bg-opacity-10 text-info" style="background:rgba(6,182,212,0.15)!important;">
+                                    <i class="bi bi-briefcase me-1"></i>{{ job.get_job_type_display }}
+                                </span>
+                                {% if job.department %}
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary" style="background:rgba(108,117,125,0.15)!important;">
+                                    {{ job.department }}
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <span class="badge bg-success">Open</span>
+                    </div>
+
+                    {% if job.salary_range %}
+                    <p class="mb-1 small"><i class="bi bi-cash me-1 text-primary"></i> {{ job.salary_range }}</p>
+                    {% endif %}
+                    <p class="text-muted small mb-3">{{ job.description|striptags|truncatechars:200 }}</p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i> Posted {{ job.posted_at|date:"M d, Y" }}
+                            {% if job.closing_date %}
+                            | <i class="bi bi-clock me-1"></i> Closes {{ job.closing_date|date:"M d, Y" }}
+                            {% endif %}
+                        </small>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'careers:detail' job.slug %}" class="btn btn-outline-primary btn-sm me-2">View Details</a>
+                        <a href="{% url 'careers:apply' job.slug %}" class="btn btn-primary btn-sm">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5" data-aos="fade-up">
+                <i class="bi bi-search text-muted" style="font-size:3rem;"></i>
+                <h5 class="mt-3">No open positions found</h5>
+                <p class="text-muted">Try adjusting your search or filter criteria, or check back later.</p>
+                <a href="{% url 'careers:list' %}" class="btn btn-outline-primary">View All Jobs</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="text-center mt-5" data-aos="fade-up">
+            <nav>
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?{% if current_type %}type={{ current_type }}&{% endif %}{% if current_department %}department={{ current_department }}&{% endif %}{% if current_query %}q={{ current_query }}&{% endif %}page=1">&laquo; First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?{% if current_type %}type={{ current_type }}&{% endif %}{% if current_department %}department={{ current_department }}&{% endif %}{% if current_query %}q={{ current_query }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?{% if current_type %}type={{ current_type }}&{% endif %}{% if current_department %}department={{ current_department }}&{% endif %}{% if current_query %}q={{ current_query }}&{% endif %}page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?{% if current_type %}type={{ current_type }}&{% endif %}{% if current_department %}department={{ current_department }}&{% endif %}{% if current_query %}q={{ current_query }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?{% if current_type %}type={{ current_type }}&{% endif %}{% if current_department %}department={{ current_department }}&{% endif %}{% if current_query %}q={{ current_query }}&{% endif %}page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-5" data-aos="fade-up">
+            <p class="text-muted">
+                Don't see the right position?
+                <a href="{% url 'contact:contact' %}" class="text-decoration-none">Send us your resume</a>
+                or
+                <a href="{% url 'careers:status_lookup' %}" class="text-decoration-none">track your application</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+x-app-defaults: &app
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  env_file: .env
+  volumes:
+    - static_volume:/app/static
+    - media_volume:/app/media
+    - logs_volume:/app/logs
+  networks:
+    - vtech
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/scripts/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    networks:
+      - vtech
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${DB_USER:-postgres} -d $${DB_NAME:-vtech}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD:-}"
+    volumes:
+      - redis_data:/data
+    networks:
+      - vtech
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  django:
+    <<: *app
+    ports:
+      - "8000:8000"
+
+  celery_worker:
+    <<: *app
+    command: celery -A VTech worker -l info -B
+    ports: []
+
+  nginx:
+    image: nginx:1.26-alpine
+    restart: unless-stopped
+    volumes:
+      - ./deploy/nginx/vtech.conf:/etc/nginx/conf.d/vtech.conf:ro
+      - static_volume:/static:ro
+      - media_volume:/media:ro
+      - ./deploy/nginx/ssl:/etc/nginx/ssl:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - vtech
+    depends_on:
+      - django
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_volume:
+  media_volume:
+  logs_volume:
+
+networks:
+  vtech:
+    driver: bridge

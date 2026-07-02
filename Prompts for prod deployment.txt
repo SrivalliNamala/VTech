@@ -1,0 +1,118 @@
+Prompt 1: Understand the project
+Analyze this Django project.
+
+Tell me:
+1. The Django version.
+2. The apps in the project.
+3. The database being used.
+4. The URL structure.
+5. Any missing dependencies.
+6. Whether the project can be deployed without errors.
+
+Do not modify any files yet.
+Prompt 2: Fix project issues
+Check the entire Django project for errors.
+
+Fix:
+- Missing imports
+- Incorrect URLs
+- Template errors
+- Static file issues
+- Migration problems
+- Settings errors
+
+After fixing everything, explain each change.
+Prompt 3: Prepare for deployment
+Prepare this Django project for production deployment.
+
+Tasks:
+- Set DEBUG=False.
+- Configure ALLOWED_HOSTS.
+- Configure static files using WhiteNoise.
+- Create a requirements.txt if missing.
+- Create a Procfile.
+- Create a runtime.txt if required.
+- Make the project ready for deployment.
+Prompt 4: Create environment variables
+Move all secrets into environment variables.
+
+Include:
+- SECRET_KEY
+- Database credentials
+- Email settings
+- API keys
+
+Generate a .env.example file.
+
+Update settings.py to read variables from the environment.
+Prompt 5: Collect static files
+Configure static and media files correctly.
+
+Ensure:
+- STATIC_ROOT
+- STATICFILES_DIRS
+- MEDIA_ROOT
+- MEDIA_URL
+- WhiteNoise configuration
+
+Verify that collectstatic works successfully.
+Prompt 6: Test locally
+Run through the deployment checklist.
+
+Verify:
+- Migrations run successfully.
+- Static files load.
+- Admin page works.
+- Homepage loads.
+- No broken URLs.
+- No missing templates.
+
+Report any remaining issues.
+Prompt 7: Deploy to Render (recommended)
+Deploy this Django project to Render.
+
+Generate:
+- render.yaml
+- Build command
+- Start command
+- Environment variables
+- PostgreSQL configuration
+
+Provide complete deployment instructions.
+Prompt 8: Deploy to Railway (alternative)
+Prepare this Django project for Railway deployment.
+
+Generate:
+- Deployment configuration
+- Environment variables
+- Start command
+- Database configuration
+
+Provide step-by-step deployment instructions.
+Prompt 9: Generate a public website link
+Deploy the project to the selected hosting platform.
+
+After deployment:
+1. Verify the deployment succeeds.
+2. Confirm the website loads.
+3. Provide the public HTTPS URL.
+4. Verify the admin panel works.
+5. Report any deployment issues.
+Prompt 10: Final verification
+Perform a final review of the deployed Django website.
+
+Check:
+- Homepage
+- Authentication
+- Forms
+- Database connectivity
+- Static files
+- Media uploads
+- HTTPS
+- Mobile responsiveness
+- 404 and 500 error pages
+
+Provide a deployment report with any recommendations.
+Note
+
+An AI coding assistant like OpenCode cannot create a public website link by itself. It can prepare your Django project and deployment configuration, but obtaining a live URL requires deploying the project to a hosting service such as Render, Railway, Fly.io, PythonAnywhere, or a VPS. Once deployed, the hosting provider will assign a public URL (for example, https://your-app.onrender.com).

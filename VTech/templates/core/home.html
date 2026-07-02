@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ site_settings.site_name|default:'VTech' }} - Software Solutions{% endblock %}
+{% block meta_description %}{{ site_settings.description|default:'VTech delivers cutting-edge software solutions for modern businesses.'|truncatechars:160 }}{% endblock %}
+
+{% block content %}
+
+<!-- 1. Hero -->
+<section class="hero-section">
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2" style="background:rgba(37,99,235,0.15)!important;">
+                    <i class="bi bi-rocket-takeoff me-1"></i> {{ site_settings.tagline|default:'Leading Software Company' }}
+                </span>
+                <h1 class="display-4 fw-bold mb-3">{{ site_settings.site_name|default:'VTech' }} — Building Digital Solutions That Drive Business Growth</h1>
+                <p class="lead mb-4 text-light opacity-75">{{ site_settings.description|default:'We design, develop, and deploy enterprise-grade software tailored to your unique business needs. From web apps to AI solutions, we bring your vision to life.' }}</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#contact-section" class="btn btn-primary btn-lg px-4">Start Your Project</a>
+                    <a href="{% url 'portfolio:list' %}" class="btn btn-outline-light btn-lg px-4">View Our Work</a>
+                </div>
+                <div class="d-flex gap-4 mt-4 pt-2">
+                    <div><small class="opacity-75">Trusted by</small><br><strong>{{ stats.1.value|default:'50+' }} Clients</strong></div>
+                    <div><small class="opacity-75">Projects</small><br><strong>{{ stats.0.value|default:'100+' }} Delivered</strong></div>
+                    <div><small class="opacity-75">Experience</small><br><strong>{{ stats.2.value|default:'8+' }} Years</strong></div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center" data-aos="fade-left" data-aos-delay="200">
+                <img src="{% static 'images/hero-illustration.svg' %}" alt="Software Development" class="img-fluid" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Company Introduction -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Who We Are</span>
+                <h2 class="fw-bold mb-3">We Turn Complex Problems Into Elegant Software Solutions</h2>
+                <p class="text-muted mb-4">{{ site_settings.description|default:'At VTech, we are a passionate team of engineers, designers, and strategists dedicated to building technology that makes a difference. With over 8 years of experience, we have delivered 100+ projects for clients ranging from ambitious startups to Fortune 500 enterprises.' }}</p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box-sm me-3"><i class="bi bi-check-lg text-primary"></i></div>
+                            <div><strong>Agile Development</strong><br><small class="text-muted">Iterative delivery with continuous feedback</small></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box-sm me-3"><i class="bi bi-check-lg text-primary"></i></div>
+                            <div><strong>Modern Stack</strong><br><small class="text-muted">Cutting-edge technologies & frameworks</small></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box-sm me-3"><i class="bi bi-check-lg text-primary"></i></div>
+                            <div><strong>Security First</strong><br><small class="text-muted">Enterprise-grade security at every layer</small></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box-sm me-3"><i class="bi bi-check-lg text-primary"></i></div>
+                            <div><strong>24/7 Support</strong><br><small class="text-muted">Round-the-clock technical assistance</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="bg-white p-4 rounded-3 shadow-sm text-center h-100">
+                            <div class="text-primary mb-2"><i class="bi bi-people" style="font-size:2rem;"></i></div>
+                            <h3 class="fw-bold mb-0">50+</h3>
+                            <small class="text-muted">Team Members</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-4 rounded-3 shadow-sm text-center h-100">
+                            <div class="text-primary mb-2"><i class="bi bi-building" style="font-size:2rem;"></i></div>
+                            <h3 class="fw-bold mb-0">100+</h3>
+                            <small class="text-muted">Clients Served</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-4 rounded-3 shadow-sm text-center h-100">
+                            <div class="text-primary mb-2"><i class="bi bi-globe" style="font-size:2rem;"></i></div>
+                            <h3 class="fw-bold mb-0">15+</h3>
+                            <small class="text-muted">Countries</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-white p-4 rounded-3 shadow-sm text-center h-100">
+                            <div class="text-primary mb-2"><i class="bi bi-trophy" style="font-size:2rem;"></i></div>
+                            <h3 class="fw-bold mb-0">98%</h3>
+                            <small class="text-muted">Satisfaction</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Services -->
+<section class="section-padding" id="services">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Our Services</span>
+            <h2 class="section-title">What We Do Best</h2>
+            <p class="section-subtitle">Comprehensive software solutions from concept to deployment</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="service-card p-4 h-100">
+                    <div class="icon-box mb-3"><i class="bi {{ service.icon|default:'bi-gear' }}"></i></div>
+                    <h5>{{ service.title }}</h5>
+                    <p class="text-muted small mb-0">{{ service.short_description }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No services available at the moment.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 4. Statistics -->
+<section class="stats-section section-padding">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3" data-aos="fade-up">
+                <div class="stats-number">{{ stats.0.value|default:'100+' }}</div>
+                <p class="opacity-75 mb-0">{{ stats.0.label|default:'Projects Delivered' }}</p>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="stats-number">{{ stats.1.value|default:'50+' }}</div>
+                <p class="opacity-75 mb-0">{{ stats.1.label|default:'Happy Clients' }}</p>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="stats-number">{{ stats.2.value|default:'8+' }}</div>
+                <p class="opacity-75 mb-0">{{ stats.2.label|default:'Years Experience' }}</p>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="stats-number">{{ stats.3.value|default:'30+' }}</div>
+                <p class="opacity-75 mb-0">{{ stats.3.label|default:'Team Members' }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Technologies -->
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Tech Stack</span>
+            <h2 class="section-title">Technologies We Work With</h2>
+            <p class="section-subtitle">Modern tools and frameworks powering our solutions</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            {% for tech in technologies %}
+            <div class="col-4 col-md-3 col-lg-2" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="tech-logo-card p-3 text-center h-100">
+                    {% if tech.logo %}
+                    <img src="{{ tech.logo.url }}" alt="{{ tech.name }}" loading="lazy" class="mb-2" style="height:40px;object-fit:contain;">
+                    {% else %}
+                    <div class="mb-2" style="height:40px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-cpu" style="font-size:1.5rem;color:var(--bs-primary);"></i>
+                    </div>
+                    {% endif %}
+                    <small class="d-block text-muted">{{ tech.name }}</small>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No technologies listed yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 6. Portfolio Preview -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Our Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">See how we have helped businesses transform with technology</p>
+        </div>
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="portfolio-card">
+                    {% if project.thumbnail %}
+                    <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" loading="lazy" style="height:200px;width:100%;object-fit:cover;">
+                    {% else %}
+                    <div class="bg-light" style="height:200px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-image text-muted" style="font-size:3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="p-4">
+                        <span class="badge bg-primary bg-opacity-10 text-primary mb-2">{{ project.client|default:"Featured" }}</span>
+                        <h5>{{ project.title }}</h5>
+                        <p class="text-muted small mb-3">{{ project.description|striptags|truncatechars:100 }}</p>
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            {% for tech in project.technologies.all %}
+                            <span class="badge bg-light text-dark">{{ tech.name }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="{% url 'portfolio:list' %}" class="text-decoration-none fw-medium">View Details <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No projects available yet.</div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'portfolio:list' %}" class="btn btn-outline-primary px-4">View All Projects <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- 7. Testimonials Carousel -->
+<section class="section-padding" id="testimonials">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Testimonials</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">We have helped businesses of all sizes achieve their goals</p>
+        </div>
+
+        {% if testimonials %}
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000" data-aos="fade-up">
+            <div class="carousel-indicators">
+                {% for testimonial in testimonials %}
+                <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %} aria-label="Slide {{ forloop.counter }}"></button>
+                {% endfor %}
+            </div>
+            <div class="carousel-inner">
+                {% for testimonial in testimonials %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-carousel-card text-center p-4 p-md-5">
+                                <div class="mb-3">
+                                    {% if testimonial.photo %}
+                                    <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.client_name }}" loading="lazy" class="rounded-circle border border-3 border-primary" style="width:80px;height:80px;object-fit:cover;">
+                                    {% else %}
+                                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center text-white fw-bold border border-3 border-primary" style="width:80px;height:80px;font-size:2rem;">{{ testimonial.client_name|first }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="text-warning mb-3 fs-5">
+                                    {% for i in "12345"|make_list %}
+                                    <i class="bi {% if forloop.counter <= testimonial.rating %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="lead mb-4 testimonial-quote">"{{ testimonial.content }}"</p>
+                                <div>
+                                    <strong class="d-block fs-5">{{ testimonial.client_name }}</strong>
+                                    <small class="text-muted">
+                                        {% if testimonial.designation %}{{ testimonial.designation }}{% endif %}
+                                        {% if testimonial.company %}{% if testimonial.designation %}, {% endif %}{{ testimonial.company }}{% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'testimonials:list' %}" class="btn btn-outline-primary px-4">
+                View All Testimonials <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center text-muted" data-aos="fade-up">No testimonials available yet.</div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- 8. Clients -->
+{% if clients %}
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Our Clients</span>
+            <h2 class="section-title">Trusted by Industry Leaders</h2>
+            <p class="section-subtitle">We partner with innovative companies worldwide</p>
+        </div>
+        <div class="row g-4 justify-content-center align-items-center">
+            {% for client in clients %}
+            <div class="col-4 col-md-3 col-lg" style="flex:0 0 auto;width:140px;" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="client-logo-card p-3 text-center">
+                    <div style="height:48px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-building text-primary opacity-50" style="font-size:1.5rem;"></i>
+                    </div>
+                    <small class="fw-medium d-block mt-2">{{ client }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 9. Call to Action -->
+<section class="cta-section section-padding text-center">
+    <div class="container" data-aos="fade-up">
+        <h2 class="fw-bold mb-3">Ready to Build Something Great?</h2>
+        <p class="lead opacity-90 mb-4">Let us discuss your project and find the perfect solution for your business.</p>
+        <a href="#contact-section" class="btn btn-light btn-lg px-5">Get in Touch</a>
+    </div>
+</section>
+
+<!-- 10. Latest Blog Posts -->
+{% if latest_posts %}
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Our Blog</span>
+            <h2 class="section-title">Latest Insights</h2>
+            <p class="section-subtitle">Thoughts on technology, design, and business from our team</p>
+        </div>
+        <div class="row g-4">
+            {% for post in latest_posts %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|stringformat:'d'|make_list|last|add:'00' }}">
+                <div class="blog-card">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy" style="height:200px;width:100%;object-fit:cover;">
+                    {% else %}
+                    <div class="bg-light" style="height:200px;display:flex;align-items:center;justify-content:center;">
+                        <i class="bi bi-file-text text-muted" style="font-size:3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="p-4">
+                        <div class="d-flex gap-2 mb-2">
+                            {% if post.category %}<span class="badge bg-primary">{{ post.category.name }}</span>{% endif %}
+                            <small class="text-muted">{{ post.reading_time }} min read</small>
+                        </div>
+                        <h5>{{ post.title }}</h5>
+                        <p class="text-muted small">{{ post.excerpt|default:post.content|striptags|truncatechars:120 }}</p>
+                        <a href="{% url 'core:blog' %}" class="text-decoration-none fw-medium">Read More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'core:blog' %}" class="btn btn-outline-primary px-4">View All Posts <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 11. Contact Section -->
+<section class="section-padding bg-light" id="contact-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3" style="background:rgba(37,99,235,0.15)!important;">Get in Touch</span>
+            <h2 class="section-title">Let's Start a Conversation</h2>
+            <p class="section-subtitle">Tell us about your project and we will get back to you within 24 hours</p>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-7" data-aos="fade-right">
+                <form method="post" action="{% url 'core:home' %}" class="bg-white p-4 p-md-5 rounded-3 shadow-sm">
+                    {% csrf_token %}
+                    <input type="hidden" name="inquiry" value="1">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Full Name <span class="text-danger">*</span></label>
+                            {{ inquiry_form.name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Email <span class="text-danger">*</span></label>
+                            {{ inquiry_form.email }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Phone</label>
+                            {{ inquiry_form.phone }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium small">Company</label>
+                            {{ inquiry_form.company }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium small">Subject</label>
+                            {{ inquiry_form.subject }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium small">Message <span class="text-danger">*</span></label>
+                            {{ inquiry_form.message }}
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Send Message <i class="bi bi-send ms-2"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-5" data-aos="fade-left">
+                {% for info in contact_infos %}
+                <div class="bg-white p-4 rounded-3 shadow-sm mb-3">
+                    <h6 class="fw-bold mb-3">{{ info.label }}</h6>
+                    <ul class="list-unstyled small mb-0">
+                        {% if info.address %}<li class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>{{ info.address }}</li>{% endif %}
+                        {% if info.phone %}<li class="mb-2"><i class="bi bi-telephone text-primary me-2"></i>{{ info.phone }}</li>{% endif %}
+                        {% if info.email %}<li class="mb-2"><i class="bi bi-envelope text-primary me-2"></i>{{ info.email }}</li>{% endif %}
+                        {% if info.working_hours %}<li class="mb-0"><i class="bi bi-clock text-primary me-2"></i>{{ info.working_hours }}</li>{% endif %}
+                    </ul>
+                </div>
+                {% empty %}
+                <div class="bg-white p-4 rounded-3 shadow-sm mb-3">
+                    <h6 class="fw-bold mb-3">Head Office</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i>123 Tech Street, Silicon Valley, CA</li>
+                        <li class="mb-2"><i class="bi bi-telephone text-primary me-2"></i>+1 (555) 123-4567</li>
+                        <li class="mb-2"><i class="bi bi-envelope text-primary me-2"></i>hello@vtech.com</li>
+                        <li class="mb-0"><i class="bi bi-clock text-primary me-2"></i>Mon-Fri: 9 AM - 6 PM</li>
+                    </ul>
+                </div>
+                {% endfor %}
+                {% if site_settings.map_embed_url %}
+                <div class="rounded-3 overflow-hidden shadow-sm">
+                    <iframe src="{{ site_settings.map_embed_url }}" width="100%" height="220" style="border:0;" allowfullscreen loading="lazy"></iframe>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 12. Newsletter -->
+<section class="section-padding" style="background:linear-gradient(135deg, var(--bs-primary) 0%, #1a56db 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <h2 class="fw-bold mb-2 text-white">Stay Updated</h2>
+                <p class="lead mb-4 text-white opacity-90">Subscribe to our newsletter for the latest insights, tutorials, and company news.</p>
+                <form method="post" action="{% url 'core:home' %}" class="row g-2 justify-content-center">
+                    {% csrf_token %}
+                    <input type="hidden" name="newsletter" value="1">
+                    <div class="col-sm-8 col-md-6">
+                        {{ newsletter_form.email }}
+                    </div>
+                    <div class="col-sm-4 col-md-3">
+                        <button type="submit" class="btn btn-light btn-lg w-100">Subscribe <i class="bi bi-send ms-1"></i></button>
+                    </div>
+                </form>
+                <small class="text-white opacity-75 mt-2 d-block">No spam. Unsubscribe anytime.</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('form').forEach(function(form) {
+        form.addEventListener('submit', function() {
+            var btn = this.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Sending...';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

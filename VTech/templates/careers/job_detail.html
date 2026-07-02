@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static seo_tags %}
+
+{% block title %}{{ job.title }} - Careers at VTech{% endblock %}
+
+{% block meta_description %}{{ job.seo_description|default:job.description|striptags|truncatechars:160 }}{% endblock %}
+
+{% block json_ld %}
+{% url 'careers:list' as careers_list_url %}{% json_ld_breadcrumb "Home" "/" "Careers" careers_list_url job.title "" %}
+{% json_ld_webpage %}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container" data-aos="fade-up">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'careers:list' %}">Careers</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ job.title }}</li>
+            </ol>
+        </nav>
+        <h1 class="display-5 fw-bold">{{ job.title }}</h1>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+            <span class="badge bg-primary bg-opacity-10 text-primary" style="background:rgba(37,99,235,0.15)!important;">
+                <i class="bi bi-geo-alt me-1"></i>{{ job.location|default:"Remote" }}
+            </span>
+            <span class="badge bg-info bg-opacity-10 text-info" style="background:rgba(6,182,212,0.15)!important;">
+                <i class="bi bi-briefcase me-1"></i>{{ job.get_job_type_display }}
+            </span>
+            <span class="badge bg-warning bg-opacity-10 text-warning" style="background:rgba(245,158,11,0.15)!important;">
+                <i class="bi bi-bar-chart me-1"></i>{{ job.get_experience_level_display }}
+            </span>
+            {% if job.department %}
+            <span class="badge bg-secondary bg-opacity-10" style="background:rgba(108,117,125,0.15)!important;">
+                <i class="bi bi-building me-1"></i>{{ job.department }}
+            </span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+
+                {% if job.salary_range or job.closing_date or job.vacancies %}
+                <div class="row g-3 mb-4" data-aos="fade-up">
+                    {% if job.salary_range %}
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-light text-center h-100">
+                            <i class="bi bi-cash-stack text-primary" style="font-size:1.5rem;"></i>
+                            <h6 class="mt-2 mb-1">Salary Range</h6>
+                            <p class="mb-0 text-muted small">{{ job.salary_range }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if job.vacancies %}
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-light text-center h-100">
+                            <i class="bi bi-people text-primary" style="font-size:1.5rem;"></i>
+                            <h6 class="mt-2 mb-1">Vacancies</h6>
+                            <p class="mb-0 text-muted small">{{ job.vacancies }} position{{ job.vacancies|pluralize }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if job.closing_date %}
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-light text-center h-100">
+                            <i class="bi bi-calendar-event text-primary" style="font-size:1.5rem;"></i>
+                            <h6 class="mt-2 mb-1">Closing Date</h6>
+                            <p class="mb-0 text-muted small">{{ job.closing_date|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if job.description %}
+                <div data-aos="fade-up" class="mb-4">
+                    <h4 class="fw-bold mb-3">About This Role</h4>
+                    <div class="ck-content">{{ job.description|safe }}</div>
+                </div>
+                {% endif %}
+
+                {% if job.responsibilities %}
+                <div data-aos="fade-up" class="mb-4">
+                    <h4 class="fw-bold mb-3">Responsibilities</h4>
+                    <div class="ck-content">{{ job.responsibilities|safe }}</div>
+                </div>
+                {% endif %}
+
+                {% if job.requirements %}
+                <div data-aos="fade-up" class="mb-4">
+                    <h4 class="fw-bold mb-3">Requirements</h4>
+                    <div class="ck-content">{{ job.requirements|safe }}</div>
+                </div>
+                {% endif %}
+
+                <div data-aos="fade-up" class="mt-4">
+                    <a href="{% url 'careers:apply' job.slug %}" class="btn btn-primary btn-lg px-5">
+                        <i class="bi bi-send me-2"></i>Apply Now
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card bg-light border-0 rounded-4 p-4 sticky-sidebar" data-aos="fade-up" style="position:sticky; top:100px;">
+                    <h5 class="fw-bold mb-3">Job Summary</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-geo-alt text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Location</small>
+                                <span>{{ job.location|default:"Remote" }}</span>
+                            </div>
+                        </li>
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-briefcase text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Job Type</small>
+                                <span>{{ job.get_job_type_display }}</span>
+                            </div>
+                        </li>
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-bar-chart text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Experience</small>
+                                <span>{{ job.get_experience_level_display }}</span>
+                            </div>
+                        </li>
+                        {% if job.department %}
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-building text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Department</small>
+                                <span>{{ job.department }}</span>
+                            </div>
+                        </li>
+                        {% endif %}
+                        {% if job.salary_range %}
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-cash text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Salary</small>
+                                <span>{{ job.salary_range }}</span>
+                            </div>
+                        </li>
+                        {% endif %}
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-calendar text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Posted</small>
+                                <span>{{ job.posted_at|date:"M d, Y" }}</span>
+                            </div>
+                        </li>
+                        {% if job.closing_date %}
+                        <li class="mb-2 d-flex">
+                            <i class="bi bi-clock text-primary me-2"></i>
+                            <div>
+                                <small class="text-muted d-block">Closes</small>
+                                <span>{{ job.closing_date|date:"M d, Y" }}</span>
+                            </div>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    <hr>
+                    <a href="{% url 'careers:apply' job.slug %}" class="btn btn-primary w-100">
+                        <i class="bi bi-send me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% if related_jobs %}
+        <hr class="my-5">
+        <div data-aos="fade-up">
+            <h3 class="fw-bold mb-4">Similar Positions</h3>
+            <div class="row g-3">
+                {% for related in related_jobs %}
+                <div class="col-md-4">
+                    <div class="feature-card p-3 h-100">
+                        <h6 class="mb-1">{{ related.title }}</h6>
+                        <div class="d-flex flex-wrap gap-1 mb-2">
+                            <span class="badge bg-primary bg-opacity-10 text-primary" style="background:rgba(37,99,235,0.15)!important;font-size:0.7rem;">
+                                {{ related.location|default:"Remote" }}
+                            </span>
+                            <span class="badge bg-info bg-opacity-10 text-info" style="background:rgba(6,182,212,0.15)!important;font-size:0.7rem;">
+                                {{ related.get_job_type_display }}
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-2">{{ related.description|striptags|truncatechars:100 }}</p>
+                        <a href="{% url 'careers:detail' related.slug %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

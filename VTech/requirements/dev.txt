@@ -1,0 +1,4 @@
+-r base.txt
+
+django-extensions==4.1
+django-debug-toolbar==5.1

@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard - VTech{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+    .stat-card .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+    .stat-card .stat-number {
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+    .stat-card .stat-label {
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    [data-bs-theme="dark"] .stat-card {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    [data-bs-theme="dark"] .stat-card .stat-label {
+        color: #94a3b8;
+    }
+    [data-bs-theme="dark"] .table {
+        color: #f1f5f9;
+    }
+    [data-bs-theme="dark"] .table-light {
+        background: #334155;
+        color: #f1f5f9;
+    }
+    [data-bs-theme="dark"] .table-light th {
+        background: #334155;
+        color: #f1f5f9;
+    }
+    .chart-container {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.5rem;
+        position: relative;
+    }
+    [data-bs-theme="dark"] .chart-container {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    .chart-container h5 {
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+    .dashboard-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+        color: #fff;
+        padding: 2rem 0 1.5rem;
+    }
+    .dashboard-header h1 {
+        font-weight: 800;
+    }
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 6px;
+    }
+    .recent-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 1.5rem;
+    }
+    [data-bs-theme="dark"] .recent-card {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    .recent-card h5 {
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .table-dashboard td, .table-dashboard th {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.88rem;
+        white-space: nowrap;
+    }
+    .table-dashboard th {
+        font-weight: 600;
+        color: #64748b;
+        border-top: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <h1 class="display-6 fw-bold mb-1">Dashboard</h1>
+                <p class="opacity-75 mb-0">Welcome back, {{ request.user.full_name|default:request.user.email }}. Here is what is happening at VTech.</p>
+            </div>
+            <div class="mt-2 mt-md-0">
+                <a href="{% url 'admin:index' %}" class="btn btn-outline-light btn-sm me-2"><i class="bi bi-gear me-1"></i>Admin</a>
+                <a href="/" class="btn btn-light btn-sm"><i class="bi bi-arrow-left me-1"></i>Site</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding pt-4">
+    <div class="container">
+
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.15);color:#10b981;"><i class="bi bi-people"></i></div>
+                    <div class="stat-number">{{ total_users }}</div>
+                    <div class="stat-label">Total Users</div>
+                    <small class="text-muted">{{ active_users }} active, {{ staff_users }} staff</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6;"><i class="bi bi-briefcase"></i></div>
+                    <div class="stat-number">{{ active_projects }}</div>
+                    <div class="stat-label">Active Projects</div>
+                    <small class="text-muted">{{ featured_projects }} featured, {{ total_projects }} total</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b;"><i class="bi bi-file-text"></i></div>
+                    <div class="stat-number">{{ published_posts }}</div>
+                    <div class="stat-label">Published Posts</div>
+                    <small class="text-muted">{{ total_posts }} total</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(239,68,68,0.15);color:#ef4444;"><i class="bi bi-envelope"></i></div>
+                    <div class="stat-number">{{ unread_inquiries }}</div>
+                    <div class="stat-label">Unread Inquiries</div>
+                    <small class="text-muted">{{ spam_inquiries }} spam, {{ total_inquiries }} total</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6;"><i class="bi bi-send"></i></div>
+                    <div class="stat-number">{{ pending_applications }}</div>
+                    <div class="stat-label">Pending Applications</div>
+                    <small class="text-muted">{{ total_applications }} total</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(236,72,153,0.15);color:#ec4899;"><i class="bi bi-chat-quote"></i></div>
+                    <div class="stat-number">{{ pending_testimonials }}</div>
+                    <div class="stat-label">Pending Reviews</div>
+                    <small class="text-muted">{{ total_testimonials }} total</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(6,182,212,0.15);color:#06b6d4;"><i class="bi bi-bar-chart"></i></div>
+                    <div class="stat-number">{{ tech_labels|length }}</div>
+                    <div class="stat-label">Technologies Used</div>
+                    <small class="text-muted">across all projects</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(249,115,22,0.15);color:#f97316;"><i class="bi bi-star"></i></div>
+                    <div class="stat-number">{{ featured_projects }}</div>
+                    <div class="stat-label">Featured Projects</div>
+                    <small class="text-muted">{{ total_projects }} total projects</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="{% url 'dashboard:export_users' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Export Users</a>
+            <a href="{% url 'dashboard:export_inquiries' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Export Inquiries</a>
+            <a href="{% url 'dashboard:export_applications' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Export Applications</a>
+            <a href="{% url 'dashboard:export_projects' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Export Projects</a>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5><i class="bi bi-people me-2 text-primary"></i>User Growth (Monthly)</h5>
+                    <canvas id="userChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5><i class="bi bi-envelope me-2 text-primary"></i>Inquiries by Subject</h5>
+                    <canvas id="inquiryChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5><i class="bi bi-send me-2 text-primary"></i>Applications by Status</h5>
+                    <canvas id="appStatusChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5><i class="bi bi-file-text me-2 text-primary"></i>Posts Published (Monthly)</h5>
+                    <canvas id="postChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5><i class="bi bi-cpu me-2 text-primary"></i>Projects by Technology</h5>
+                    <canvas id="techChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="chart-container">
+                    <h5><i class="bi bi-briefcase me-2 text-primary"></i>Projects Completed by Year</h5>
+                    <canvas id="portfolioYearChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Lists -->
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="recent-card">
+                    <h5>
+                        <span><i class="bi bi-envelope me-2 text-primary"></i>Recent Inquiries</span>
+                        <a href="{% url 'admin:contact_inquiry_changelist' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </h5>
+                    {% if recent_inquiries %}
+                    <div class="table-responsive">
+                        <table class="table table-dashboard mb-0">
+                            <thead><tr><th>Name</th><th>Subject</th><th>Date</th></tr></thead>
+                            <tbody>
+                            {% for inquiry in recent_inquiries %}
+                            <tr>
+                                <td><a href="{% url 'admin:contact_inquiry_change' inquiry.id %}">{{ inquiry.name }}</a></td>
+                                <td><span class="badge bg-primary bg-opacity-10 text-primary" style="background:rgba(37,99,235,0.15)!important;">{{ inquiry.get_subject_display }}</span></td>
+                                <td><small class="text-muted">{{ inquiry.created_at|date:"M d, H:i" }}</small></td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted small mb-0">No inquiries yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="recent-card">
+                    <h5>
+                        <span><i class="bi bi-send me-2 text-primary"></i>Recent Applications</span>
+                        <a href="{% url 'admin:careers_jobapplication_changelist' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </h5>
+                    {% if recent_applications %}
+                    <div class="table-responsive">
+                        <table class="table table-dashboard mb-0">
+                            <thead><tr><th>Name</th><th>Position</th><th>Status</th></tr></thead>
+                            <tbody>
+                            {% for app in recent_applications %}
+                            <tr>
+                                <td><a href="{% url 'admin:careers_jobapplication_change' app.id %}">{{ app.full_name }}</a></td>
+                                <td><small>{{ app.job.title }}</small></td>
+                                <td>
+                                    <span class="badge
+                                        {% if app.status == 'pending' %}bg-warning text-dark
+                                        {% elif app.status == 'reviewed' %}bg-info text-dark
+                                        {% elif app.status == 'shortlisted' %}bg-primary
+                                        {% elif app.status == 'interviewed' %}bg-info
+                                        {% elif app.status == 'rejected' %}bg-danger
+                                        {% elif app.status == 'hired' %}bg-success
+                                        {% endif %}">{{ app.get_status_display }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted small mb-0">No applications yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="recent-card">
+                    <h5>
+                        <span><i class="bi bi-file-text me-2 text-primary"></i>Recent Posts</span>
+                        <a href="{% url 'admin:blog_post_changelist' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </h5>
+                    {% if recent_posts %}
+                    <div class="table-responsive">
+                        <table class="table table-dashboard mb-0">
+                            <thead><tr><th>Title</th><th>Author</th><th>Status</th></tr></thead>
+                            <tbody>
+                            {% for post in recent_posts %}
+                            <tr>
+                                <td><a href="{% url 'admin:blog_post_change' post.id %}">{{ post.title|truncatechars:30 }}</a></td>
+                                <td><small>{{ post.author|default:"—" }}</small></td>
+                                <td>
+                                    {% if post.is_published %}
+                                    <span class="badge bg-success">Published</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Draft</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted small mb-0">No posts yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function getChartDefaults() {
+        const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        return {
+            color: isDark ? '#94a3b8' : '#64748b',
+            gridColor: isDark ? '#334155' : '#e2e8f0',
+            font: { family: "'Inter', -apple-system, sans-serif" }
+        };
+    }
+
+    const d = getChartDefaults();
+
+    // User Growth
+    const userCtx = document.getElementById('userChart');
+    if (userCtx) {
+        new Chart(userCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ user_chart_labels|safe }},
+                datasets: [{
+                    label: 'New Users',
+                    data: {{ user_chart_data|safe }},
+                    backgroundColor: 'rgba(59,130,246,0.6)',
+                    borderColor: '#3b82f6',
+                    borderWidth: 2,
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: d.color, font: d.font }, grid: { color: d.gridColor } },
+                    y: { ticks: { color: d.color, font: d.font, stepSize: 1 }, grid: { color: d.gridColor }, beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    // Inquiries by Subject
+    const inquiryCtx = document.getElementById('inquiryChart');
+    if (inquiryCtx) {
+        new Chart(inquiryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ inquiry_subject_labels|safe }},
+                datasets: [{
+                    data: {{ inquiry_subject_data|safe }},
+                    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'],
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: d.color, font: d.font, padding: 12 } }
+                }
+            }
+        });
+    }
+
+    // Applications by Status
+    const appCtx = document.getElementById('appStatusChart');
+    if (appCtx) {
+        new Chart(appCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ app_status_labels|safe }},
+                datasets: [{
+                    data: {{ app_status_data|safe }},
+                    backgroundColor: ['#f59e0b', '#3b82f6', '#8b5cf6', '#06b6d4', '#ef4444', '#10b981'],
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: d.color, font: d.font, padding: 12 } }
+                }
+            }
+        });
+    }
+
+    // Posts by Month
+    const postCtx = document.getElementById('postChart');
+    if (postCtx) {
+        new Chart(postCtx, {
+            type: 'line',
+            data: {
+                labels: {{ post_chart_labels|safe }},
+                datasets: [{
+                    label: 'Posts',
+                    data: {{ post_chart_data|safe }},
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16,185,129,0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#10b981',
+                    pointRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: d.color, font: d.font }, grid: { color: d.gridColor } },
+                    y: { ticks: { color: d.color, font: d.font, stepSize: 1 }, grid: { color: d.gridColor }, beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    // Projects by Technology
+    const techCtx = document.getElementById('techChart');
+    if (techCtx) {
+        new Chart(techCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ tech_labels|safe }},
+                datasets: [{
+                    label: 'Projects',
+                    data: {{ tech_data|safe }},
+                    backgroundColor: 'rgba(139,92,246,0.6)',
+                    borderColor: '#8b5cf6',
+                    borderWidth: 2,
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: d.color, font: d.font, stepSize: 1 }, grid: { color: d.gridColor }, beginAtZero: true },
+                    y: { ticks: { color: d.color, font: d.font }, grid: { color: d.gridColor } }
+                }
+            }
+        });
+    }
+
+    // Portfolio by Year
+    const yearCtx = document.getElementById('portfolioYearChart');
+    if (yearCtx) {
+        new Chart(yearCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ portfolio_year_labels|safe }},
+                datasets: [{
+                    label: 'Projects',
+                    data: {{ portfolio_year_data|safe }},
+                    backgroundColor: 'rgba(6,182,212,0.6)',
+                    borderColor: '#06b6d4',
+                    borderWidth: 2,
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: d.color, font: d.font }, grid: { color: d.gridColor } },
+                    y: { ticks: { color: d.color, font: d.font, stepSize: 1 }, grid: { color: d.gridColor }, beginAtZero: true }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
